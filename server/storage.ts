@@ -101,28 +101,28 @@ export class MemStorage implements IStorage {
   async initializeData(): Promise<void> {
     // Add divisions
     const division1 = this.addDivision({
-      name: "Division 1",
+      name: "Slacksvenskan",
       level: 1,
       promotionSpots: 3,
       relegationSpots: 3
     });
 
     const division2 = this.addDivision({
-      name: "Division 2",
+      name: "Slackettan",
       level: 2,
       promotionSpots: 3,
       relegationSpots: 3
     });
 
     const division3 = this.addDivision({
-      name: "Division 3",
+      name: "Slacktvåan",
       level: 3,
       promotionSpots: 3,
       relegationSpots: 3
     });
 
     const division4 = this.addDivision({
-      name: "Division 4",
+      name: "Slacktrean",
       level: 4,
       promotionSpots: 3,
       relegationSpots: 0
