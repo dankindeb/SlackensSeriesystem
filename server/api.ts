@@ -2,7 +2,7 @@ import axios from 'axios';
 import { Division, Team, LeagueStandings } from '@shared/schema';
 
 // Base URL for Allsvenskan Fantasy API
-const API_BASE_URL = 'https://api.allsvenskanfantasy.se';
+const API_BASE_URL = 'https://fantasy.allsvenskan.se/api';
 
 /**
  * Service to interact with Allsvenskan Fantasy API
