@@ -5,7 +5,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import DivisionTabs from "../components/DivisionTabs";
 import LeagueTable from "../components/LeagueTable";
-import TableLegend from "../components/TableLegend";
+//import TableLegend from "../components/TableLegend"; // Removed import
 import LoadingState from "../components/LoadingState";
 import ErrorState from "../components/ErrorState";
 import { RefreshCw, Wifi, WifiOff } from "lucide-react";
@@ -16,31 +16,31 @@ export default function Home() {
   const { data: divisions = [] } = useDivisions();
   const [activeDivision, setActiveDivision] = useState<number>(0);
   const apiStatus = useApiStatus();
-  
+
   // Set default active division when divisions are loaded
   useEffect(() => {
     if (divisions && Array.isArray(divisions) && divisions.length > 0 && activeDivision === 0) {
       setActiveDivision(divisions[0].id);
     }
   }, [divisions, activeDivision]);
-  
+
   const { 
     data: standings, 
     isLoading: isLoadingStandings, 
     error: standingsError,
     refetch: refetchStandings
   } = useStandings(activeDivision);
-  
+
   const { refreshData, isRefetching } = useRefreshStandings(activeDivision);
-  
+
   const handleDivisionChange = (divisionId: number) => {
     setActiveDivision(divisionId);
   };
-  
+
   const handleRefreshData = () => {
     refreshData();
   };
-  
+
   const handleRetry = () => {
     refetchStandings();
   };
@@ -48,13 +48,13 @@ export default function Home() {
   return (
     <div className="bg-white text-[#333333] font-sans min-h-screen flex flex-col">
       <Header />
-      
+
       <main className="container mx-auto px-4 py-8 md:px-8 flex-1">
         <DivisionTabs 
           activeDivision={activeDivision} 
           onDivisionChange={handleDivisionChange} 
         />
-        
+
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-2xl font-semibold">
             {standings?.division.name || (isLoadingStandings ? "Laddar..." : "Division")}
@@ -71,7 +71,7 @@ export default function Home() {
             </Button>
           </div>
         </div>
-        
+
         {standingsError ? (
           <ErrorState 
             message={standingsError instanceof Error ? standingsError.message : "Ett fel uppstod vid hämtning av data från API:et."} 
@@ -83,12 +83,12 @@ export default function Home() {
             isLoading={isLoadingStandings}
           />
         )}
-        
-        <TableLegend />
-        
+
+        {/* TableLegend removed */}
+
         <div className="text-sm text-gray-600 mb-6 flex flex-col gap-2">
           <p>Senast uppdaterad: <span>{standings?.lastUpdated || "-"}</span></p>
-          
+
           <div className="flex items-center gap-2">
             <Badge 
               variant="outline"
@@ -110,9 +110,9 @@ export default function Home() {
           </div>
         </div>
       </main>
-      
+
       <Footer />
-      
+
       <LoadingState isVisible={isRefetching} />
     </div>
   );
