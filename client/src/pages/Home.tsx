@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useStandings, useRefreshStandings, useDivisions } from "../hooks/useStandings";
+import { useApiStatus } from "../hooks/useApiStatus";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import DivisionTabs from "../components/DivisionTabs";
@@ -7,16 +8,18 @@ import LeagueTable from "../components/LeagueTable";
 import TableLegend from "../components/TableLegend";
 import LoadingState from "../components/LoadingState";
 import ErrorState from "../components/ErrorState";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Wifi, WifiOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
-  const { data: divisions } = useDivisions();
+  const { data: divisions = [] } = useDivisions();
   const [activeDivision, setActiveDivision] = useState<number>(0);
+  const apiStatus = useApiStatus();
   
   // Set default active division when divisions are loaded
   useEffect(() => {
-    if (divisions && divisions.length > 0 && activeDivision === 0) {
+    if (divisions && Array.isArray(divisions) && divisions.length > 0 && activeDivision === 0) {
       setActiveDivision(divisions[0].id);
     }
   }, [divisions, activeDivision]);
@@ -83,8 +86,28 @@ export default function Home() {
         
         <TableLegend />
         
-        <div className="text-sm text-gray-600 mb-6">
+        <div className="text-sm text-gray-600 mb-6 flex flex-col gap-2">
           <p>Senast uppdaterad: <span>{standings?.lastUpdated || "-"}</span></p>
+          
+          <div className="flex items-center gap-2">
+            <Badge 
+              variant="outline"
+              className={apiStatus.isConnected ? "bg-green-100 text-green-800 hover:bg-green-100" : "bg-amber-100 text-amber-800 hover:bg-amber-100"}
+            >
+              {apiStatus.isConnected ? (
+                <>
+                  <Wifi className="h-3 w-3 mr-1" />
+                  Live data
+                </>
+              ) : (
+                <>
+                  <WifiOff className="h-3 w-3 mr-1" />
+                  Sample data
+                </>
+              )}
+            </Badge>
+            <span className="text-xs text-gray-500">{apiStatus.message}</span>
+          </div>
         </div>
       </main>
       

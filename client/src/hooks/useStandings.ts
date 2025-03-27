@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import type { LeagueStandings } from "../types/standings";
+import type { Division, LeagueStandings } from "../types/standings";
 
 export function useDivisions() {
-  return useQuery({
+  return useQuery<Division[]>({
     queryKey: ['/api/divisions'],
     refetchOnWindowFocus: false,
   });

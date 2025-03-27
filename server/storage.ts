@@ -7,6 +7,7 @@ import {
   type InsertDivision,
   type LeagueStandings
 } from "@shared/schema";
+import { AllsvenskanFantasyAPI } from "./api";
 
 export interface IStorage {
   // Team operations
@@ -21,6 +22,9 @@ export interface IStorage {
 
   // Initialize data
   initializeData(): Promise<void>;
+  
+  // Check if API is available
+  isAPIAvailable(): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -36,6 +40,10 @@ export class MemStorage implements IStorage {
     this.lastUpdated = new Date().toISOString();
     this.teamsCurrentId = 1;
     this.divisionsCurrentId = 1;
+  }
+  
+  async isAPIAvailable(): Promise<boolean> {
+    return false; // This is a memory implementation, so API is not available
   }
 
   async getTeamsByDivision(divisionId: number): Promise<Team[]> {
@@ -72,7 +80,13 @@ export class MemStorage implements IStorage {
 
   private addTeam(teamData: InsertTeam): Team {
     const id = this.teamsCurrentId++;
-    const team: Team = { ...teamData, id };
+    // Ensure isPromotionZone and isRelegationZone are boolean values
+    const team: Team = { 
+      ...teamData, 
+      id,
+      isPromotionZone: teamData.isPromotionZone === true,
+      isRelegationZone: teamData.isRelegationZone === true 
+    };
     this.teams.set(id, team);
     return team;
   }
@@ -183,7 +197,109 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+export class APIStorage implements IStorage {
+  private cache: {
+    divisions: Map<number, Division>;
+    teams: Map<number, Team[]>;
+    lastUpdated: string;
+  };
 
-// Initialize data
-storage.initializeData();
+  constructor() {
+    this.cache = {
+      divisions: new Map(),
+      teams: new Map(),
+      lastUpdated: new Date().toISOString()
+    };
+  }
+
+  async isAPIAvailable(): Promise<boolean> {
+    return await AllsvenskanFantasyAPI.healthCheck();
+  }
+
+  async getAllDivisions(): Promise<Division[]> {
+    try {
+      const divisions = await AllsvenskanFantasyAPI.fetchDivisions();
+      
+      // Update cache
+      for (const division of divisions) {
+        this.cache.divisions.set(division.id, division);
+      }
+      
+      return divisions;
+    } catch (error) {
+      console.error('Error fetching divisions from API:', error);
+      throw new Error('Failed to fetch divisions');
+    }
+  }
+
+  async getDivisionById(id: number): Promise<Division | undefined> {
+    // Check cache first
+    if (this.cache.divisions.has(id)) {
+      return this.cache.divisions.get(id);
+    }
+    
+    try {
+      const division = await AllsvenskanFantasyAPI.fetchDivision(id);
+      
+      // Update cache
+      this.cache.divisions.set(division.id, division);
+      
+      return division;
+    } catch (error) {
+      console.error(`Error fetching division ${id} from API:`, error);
+      throw new Error(`Failed to fetch division ${id}`);
+    }
+  }
+
+  async getTeamsByDivision(divisionId: number): Promise<Team[]> {
+    // Check cache first
+    if (this.cache.teams.has(divisionId)) {
+      return this.cache.teams.get(divisionId) || [];
+    }
+    
+    try {
+      const teams = await AllsvenskanFantasyAPI.fetchTeamsByDivision(divisionId);
+      
+      // Update cache
+      this.cache.teams.set(divisionId, teams);
+      
+      return teams;
+    } catch (error) {
+      console.error(`Error fetching teams for division ${divisionId} from API:`, error);
+      throw new Error(`Failed to fetch teams for division ${divisionId}`);
+    }
+  }
+
+  async getLeagueStandings(divisionId: number): Promise<LeagueStandings> {
+    try {
+      const standings = await AllsvenskanFantasyAPI.fetchLeagueStandings(divisionId);
+      
+      // Update caches
+      this.cache.divisions.set(standings.division.id, standings.division);
+      this.cache.teams.set(divisionId, standings.teams);
+      this.cache.lastUpdated = standings.lastUpdated;
+      
+      return standings;
+    } catch (error) {
+      console.error(`Error fetching standings for division ${divisionId} from API:`, error);
+      throw new Error(`Failed to fetch standings for division ${divisionId}`);
+    }
+  }
+
+  async initializeData(): Promise<void> {
+    // No initialization needed for API storage as data is fetched on demand
+    return;
+  }
+}
+
+// Create memory storage instance
+export const memStorage = new MemStorage();
+
+// Create API storage instance
+export const apiStorage = new APIStorage();
+
+// Default to memory storage for safety
+export const storage = memStorage;
+
+// Initialize memory storage in case it's needed as a fallback
+memStorage.initializeData();

@@ -28,7 +28,12 @@ export const divisions = pgTable("divisions", {
   relegationSpots: integer("relegation_spots").notNull(),
 });
 
-export const insertTeamSchema = createInsertSchema(teams).omit({ id: true });
+export const insertTeamSchema = createInsertSchema(teams)
+  .omit({ id: true })
+  .extend({
+    isPromotionZone: z.boolean().default(false),
+    isRelegationZone: z.boolean().default(false)
+  });
 export const insertDivisionSchema = createInsertSchema(divisions).omit({ id: true });
 
 export type InsertTeam = z.infer<typeof insertTeamSchema>;
