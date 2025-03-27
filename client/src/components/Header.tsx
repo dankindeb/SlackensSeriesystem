@@ -9,7 +9,7 @@ export default function Header() {
           <h1 className="text-2xl md:text-3xl font-semibold">Slackens Seriesystem</h1>
         </div>
         <div className="flex items-center">
-          <p className="text-sm md:text-base">Allsvenskan Fantasy 2023/24</p>
+          <p className="text-sm md:text-base">Allsvenskan Fantasy 2025</p>
         </div>
       </div>
     </header>
