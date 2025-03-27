@@ -2,7 +2,8 @@ import axios from 'axios';
 import { Division, Team, LeagueStandings } from '@shared/schema';
 
 // Base URL for Allsvenskan Fantasy API
-const API_BASE_URL = 'https://fantasy.allsvenskan.se/api';
+// Note: We're trying different possible API endpoints
+const API_BASE_URL = 'https://allsvenskan.se/fantasy/api';
 
 /**
  * Service to interact with Allsvenskan Fantasy API
@@ -67,8 +68,20 @@ export class AllsvenskanFantasyAPI {
    */
   static async healthCheck(): Promise<boolean> {
     try {
-      await axios.get(`${API_BASE_URL}/health`);
-      return true;
+      // Try to fetch divisions as a health check since /health endpoint might not exist
+      const response = await axios.get(`${API_BASE_URL}/divisions`, { 
+        timeout: 5000, // Set timeout to 5 seconds
+        validateStatus: (status) => status === 200 // Only consider 200 as success
+      });
+      
+      // Check if response is valid by verifying it's an array
+      if (Array.isArray(response.data)) {
+        console.log('API health check successful, live data available');
+        return true;
+      } else {
+        console.warn('API returned data but not in expected format');
+        return false;
+      }
     } catch (error) {
       console.error('API health check failed:', error);
       return false;
