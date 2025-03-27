@@ -1,0 +1,189 @@
+import { 
+  teams, 
+  divisions, 
+  type Team, 
+  type Division, 
+  type InsertTeam, 
+  type InsertDivision,
+  type LeagueStandings
+} from "@shared/schema";
+
+export interface IStorage {
+  // Team operations
+  getTeamsByDivision(divisionId: number): Promise<Team[]>;
+  
+  // Division operations
+  getAllDivisions(): Promise<Division[]>;
+  getDivisionById(id: number): Promise<Division | undefined>;
+  
+  // League standings operations
+  getLeagueStandings(divisionId: number): Promise<LeagueStandings>;
+
+  // Initialize data
+  initializeData(): Promise<void>;
+}
+
+export class MemStorage implements IStorage {
+  private teams: Map<number, Team>;
+  private divisions: Map<number, Division>;
+  private lastUpdated: string;
+  private teamsCurrentId: number;
+  private divisionsCurrentId: number;
+
+  constructor() {
+    this.teams = new Map();
+    this.divisions = new Map();
+    this.lastUpdated = new Date().toISOString();
+    this.teamsCurrentId = 1;
+    this.divisionsCurrentId = 1;
+  }
+
+  async getTeamsByDivision(divisionId: number): Promise<Team[]> {
+    const divisionTeams = Array.from(this.teams.values())
+      .filter(team => team.division === divisionId)
+      .sort((a, b) => a.position - b.position);
+    
+    return divisionTeams;
+  }
+
+  async getAllDivisions(): Promise<Division[]> {
+    return Array.from(this.divisions.values())
+      .sort((a, b) => a.level - b.level);
+  }
+
+  async getDivisionById(id: number): Promise<Division | undefined> {
+    return this.divisions.get(id);
+  }
+
+  async getLeagueStandings(divisionId: number): Promise<LeagueStandings> {
+    const division = await this.getDivisionById(divisionId);
+    if (!division) {
+      throw new Error(`Division with ID ${divisionId} not found`);
+    }
+
+    const teams = await this.getTeamsByDivision(divisionId);
+    
+    return {
+      division,
+      teams,
+      lastUpdated: this.lastUpdated
+    };
+  }
+
+  private addTeam(teamData: InsertTeam): Team {
+    const id = this.teamsCurrentId++;
+    const team: Team = { ...teamData, id };
+    this.teams.set(id, team);
+    return team;
+  }
+
+  private addDivision(divisionData: InsertDivision): Division {
+    const id = this.divisionsCurrentId++;
+    const division: Division = { ...divisionData, id };
+    this.divisions.set(id, division);
+    return division;
+  }
+
+  async initializeData(): Promise<void> {
+    // Add divisions
+    const division1 = this.addDivision({
+      name: "Division 1",
+      level: 1,
+      promotionSpots: 3,
+      relegationSpots: 3
+    });
+
+    const division2 = this.addDivision({
+      name: "Division 2",
+      level: 2,
+      promotionSpots: 3,
+      relegationSpots: 3
+    });
+
+    const division3 = this.addDivision({
+      name: "Division 3",
+      level: 3,
+      promotionSpots: 3,
+      relegationSpots: 3
+    });
+
+    const division4 = this.addDivision({
+      name: "Division 4",
+      level: 4,
+      promotionSpots: 3,
+      relegationSpots: 0
+    });
+
+    // Sample teams for Division 1
+    const division1Teams = [
+      { name: "IFK Göteborg Fans", position: 1, played: 14, won: 10, drawn: 3, lost: 1, goalsFor: 37, goalsAgainst: 12, goalDifference: 25, points: 33, formSequence: "WWYWY", isPromotionZone: true, isRelegationZone: false },
+      { name: "Malmö FF United", position: 2, played: 14, won: 9, drawn: 2, lost: 3, goalsFor: 28, goalsAgainst: 14, goalDifference: 14, points: 29, formSequence: "WWWLD", isPromotionZone: true, isRelegationZone: false },
+      { name: "AIK Stars", position: 3, played: 14, won: 8, drawn: 3, lost: 3, goalsFor: 24, goalsAgainst: 15, goalDifference: 9, points: 27, formSequence: "WDWDW", isPromotionZone: true, isRelegationZone: false },
+      { name: "Djurgården Tigers", position: 4, played: 14, won: 7, drawn: 4, lost: 3, goalsFor: 22, goalsAgainst: 16, goalDifference: 6, points: 25, formSequence: "DWDWL", isPromotionZone: false, isRelegationZone: false },
+      { name: "Hammarby Fighters", position: 5, played: 14, won: 7, drawn: 2, lost: 5, goalsFor: 25, goalsAgainst: 20, goalDifference: 5, points: 23, formSequence: "LWWLW", isPromotionZone: false, isRelegationZone: false },
+      { name: "Elfsborg Eagles", position: 6, played: 14, won: 6, drawn: 3, lost: 5, goalsFor: 18, goalsAgainst: 16, goalDifference: 2, points: 21, formSequence: "WDLLW", isPromotionZone: false, isRelegationZone: false },
+      { name: "Norrköping Knights", position: 7, played: 14, won: 5, drawn: 4, lost: 5, goalsFor: 20, goalsAgainst: 21, goalDifference: -1, points: 19, formSequence: "DWLDD", isPromotionZone: false, isRelegationZone: false },
+      { name: "Helsingborg Heroes", position: 8, played: 14, won: 4, drawn: 5, lost: 5, goalsFor: 17, goalsAgainst: 19, goalDifference: -2, points: 17, formSequence: "DDWLD", isPromotionZone: false, isRelegationZone: false },
+      { name: "Häcken Hunters", position: 9, played: 14, won: 4, drawn: 4, lost: 6, goalsFor: 16, goalsAgainst: 20, goalDifference: -4, points: 16, formSequence: "LDLWW", isPromotionZone: false, isRelegationZone: false },
+      { name: "Kalmar FF Lions", position: 10, played: 14, won: 3, drawn: 4, lost: 7, goalsFor: 14, goalsAgainst: 22, goalDifference: -8, points: 13, formSequence: "LLDLD", isPromotionZone: false, isRelegationZone: true },
+      { name: "Örebro Owls", position: 11, played: 14, won: 3, drawn: 3, lost: 8, goalsFor: 12, goalsAgainst: 24, goalDifference: -12, points: 12, formSequence: "LDLLL", isPromotionZone: false, isRelegationZone: true },
+      { name: "Sirius Wolves", position: 12, played: 14, won: 1, drawn: 5, lost: 8, goalsFor: 11, goalsAgainst: 28, goalDifference: -17, points: 8, formSequence: "DLLDL", isPromotionZone: false, isRelegationZone: true }
+    ];
+
+    // Sample teams for Division 2
+    const division2Teams = [
+      { name: "Mjällby AIF Lions", position: 1, played: 14, won: 9, drawn: 3, lost: 2, goalsFor: 31, goalsAgainst: 15, goalDifference: 16, points: 30, formSequence: "WWDLW", isPromotionZone: true, isRelegationZone: false },
+      { name: "Degerfors United", position: 2, played: 14, won: 8, drawn: 4, lost: 2, goalsFor: 27, goalsAgainst: 16, goalDifference: 11, points: 28, formSequence: "DWWWD", isPromotionZone: true, isRelegationZone: false },
+      { name: "GAIS Mavericks", position: 3, played: 14, won: 7, drawn: 5, lost: 2, goalsFor: 24, goalsAgainst: 14, goalDifference: 10, points: 26, formSequence: "DWWDD", isPromotionZone: true, isRelegationZone: false },
+      // Additional teams would be added here for Division 2
+      { name: "Västerås SK", position: 10, played: 14, won: 3, drawn: 3, lost: 8, goalsFor: 13, goalsAgainst: 23, goalDifference: -10, points: 12, formSequence: "LLWDL", isPromotionZone: false, isRelegationZone: true }
+    ];
+
+    // Sample teams for Division 3
+    const division3Teams = [
+      { name: "Örgryte IS", position: 1, played: 14, won: 10, drawn: 2, lost: 2, goalsFor: 32, goalsAgainst: 14, goalDifference: 18, points: 32, formSequence: "WWDWW", isPromotionZone: true, isRelegationZone: false },
+      { name: "Trelleborgs FF", position: 2, played: 14, won: 9, drawn: 2, lost: 3, goalsFor: 28, goalsAgainst: 15, goalDifference: 13, points: 29, formSequence: "WLWWW", isPromotionZone: true, isRelegationZone: false },
+      // Additional teams would be added here for Division 3
+      { name: "Jönköpings Södra", position: 10, played: 14, won: 2, drawn: 5, lost: 7, goalsFor: 12, goalsAgainst: 24, goalDifference: -12, points: 11, formSequence: "DLDLL", isPromotionZone: false, isRelegationZone: true }
+    ];
+
+    // Sample teams for Division 4
+    const division4Teams = [
+      { name: "Varbergs BoIS", position: 1, played: 14, won: 11, drawn: 1, lost: 2, goalsFor: 35, goalsAgainst: 12, goalDifference: 23, points: 34, formSequence: "WWWLW", isPromotionZone: true, isRelegationZone: false },
+      { name: "Umeå FC", position: 2, played: 14, won: 9, drawn: 3, lost: 2, goalsFor: 29, goalsAgainst: 15, goalDifference: 14, points: 30, formSequence: "DWWWD", isPromotionZone: true, isRelegationZone: false },
+      // Additional teams would be added here for Division 4
+      { name: "Dalkurd FF", position: 10, played: 14, won: 3, drawn: 2, lost: 9, goalsFor: 13, goalsAgainst: 26, goalDifference: -13, points: 11, formSequence: "LLLDW", isPromotionZone: false, isRelegationZone: false }
+    ];
+
+    // Add all teams to the storage
+    for (const teamData of division1Teams) {
+      this.addTeam({ ...teamData, division: division1.id });
+    }
+
+    for (const teamData of division2Teams) {
+      this.addTeam({ ...teamData, division: division2.id });
+    }
+
+    for (const teamData of division3Teams) {
+      this.addTeam({ ...teamData, division: division3.id });
+    }
+
+    for (const teamData of division4Teams) {
+      this.addTeam({ ...teamData, division: division4.id });
+    }
+
+    // Set last updated time
+    this.lastUpdated = new Date().toLocaleString('sv-SE', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+}
+
+export const storage = new MemStorage();
+
+// Initialize data
+storage.initializeData();
