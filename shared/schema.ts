@@ -27,6 +27,7 @@ export const divisions = pgTable("divisions", {
   id: serial("id").primaryKey(),           // Our primary key
   plId: integer("pl_id").notNull(),        // Premier League API league ID
   name: text("name").notNull(),
+  leagueName: text("league_name"),         // League name (from Fantasy API)
   level: integer("level").notNull(),
   promotionSpots: integer("promotion_spots").default(0),
   relegationSpots: integer("relegation_spots").default(0),

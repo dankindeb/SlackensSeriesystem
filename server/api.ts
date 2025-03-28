@@ -117,7 +117,8 @@ export class PremierLeagueAPI {
       return {
         id: divisionId,
         plId: primaryLeagueId,
-        name: DIVISION_NAMES[divisionId] || `Division ${divisionId}: ${leagueInfo.name}`,
+        name: DIVISION_NAMES[divisionId] || `Division ${divisionId}`,
+        leagueName: leagueInfo.name,
         level: divisionId,
         promotionSpots: divisionId > 1 ? 3 : 0,
         relegationSpots: divisionId < 3 ? 3 : 0,
