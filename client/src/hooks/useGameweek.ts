@@ -17,13 +17,14 @@ export function useGameweek() {
       const data: BootstrapStatic = await response.json();
       
       // Find current gameweek or get the last finished gameweek
-      const currentGameweek = data.events.findIndex(event => event.current);
-      if (currentGameweek === -1) {
-        // If no current gameweek, get the last finished one
-        const lastFinished = data.events.filter(event => event.finished).length;
-        return lastFinished;
+      const currentEvent = data.events.find(event => event.current);
+      if (currentEvent) {
+        return currentEvent.id;
       }
-      return currentGameweek;
+      
+      // If no current gameweek, get the last finished one
+      const lastFinished = data.events.reverse().find(event => event.finished);
+      return lastFinished?.id || 1;
     },
     staleTime: 1000 * 60 * 60, // Cache for 1 hour
   });
