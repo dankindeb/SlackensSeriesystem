@@ -39,7 +39,7 @@ export default function MultiLeagueDisplay({
         <div key={league.division.plId} className="bg-white rounded-lg shadow">
           <div className="p-4">
             <h2 className="text-lg font-semibold">{league.division.name}</h2>
-            <p className="text-sm text-gray-600 mt-1">{league.division.leagueName}</p>
+            <p className="text-sm text-gray-600 mt-1">{league.league?.name || league.division.leagueName || 'No league name'}</p>
           </div>
           <LeagueTable leagueData={league} isLoading={false} />
         </div>
