@@ -71,8 +71,8 @@ export default function LeagueTable({ leagueData, isLoading }: LeagueTableProps)
           <tr className="bg-[#E6E6E6] text-[#333333] text-left">
             <th className="py-2 px-3 font-medium border-b w-12">#</th>
             <th className="py-2 px-3 font-medium border-b">Lag</th>
-            <th className="py-2 px-3 font-medium border-b hidden lg:table-cell">Manager</th>
-            <th className="py-2 px-3 font-medium border-b text-center w-12 hidden lg:table-cell">GW</th>
+            <th className="py-2 px-3 font-medium border-b hidden md:table-cell">Manager</th>
+            <th className="py-2 px-3 font-medium border-b text-center w-12 hidden md:table-cell">GW</th>
             <th className="py-2 px-3 font-medium border-b text-center w-12 font-semibold">P</th>
           </tr>
         </thead>
