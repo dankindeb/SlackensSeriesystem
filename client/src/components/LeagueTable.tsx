@@ -68,7 +68,7 @@ export default function LeagueTable({
 
   return (
     <div className="mb-8 overflow-x-auto">
-      <table className="min-w-full bg-white border border-[#E6E6E6] text-sm">
+      <table className="min-w-full bg-white border border-[#E6E6E6] text-xs">
         <thead>
           <tr className="bg-[#E6E6E6] text-[#333333] text-left">
             <th className="py-2 px-3 font-medium border-b w-12">#</th>
@@ -112,7 +112,7 @@ export default function LeagueTable({
                     </span>
                   </div>
                 </td>
-                <td className="py-3 px-4 font-medium align-middle">
+                <td className="py-2 px-3 font-medium align-middle text-xs">
                   {team.name}
                 </td>
                 <td className="py-3 px-4 align-middle hidden md:table-cell">
