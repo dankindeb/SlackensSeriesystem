@@ -81,14 +81,11 @@ export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 hidden md:table-cell">GW</th>
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 font-semibold">P</th>
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-10 hidden lg:table-cell">Form</th>
-            <th className="py-3 px-4 font-medium text-sm border-b text-center w-10 hidden md:table-cell">+/-</th>
           </tr>
         </thead>
         <tbody>
           {teams.map((team) => {
             const formIndicators = parseFormSequence(team.form || '');
-            const goalDiff = calculateGoalDifference(team.won, team.drawn, team.lost);
-            
             return (
               <tr key={team.id} className="hover:bg-[#E6E6E6] hover:bg-opacity-30 border-b border-[#E6E6E6]">
                 <td className="py-3 px-4 align-middle">
@@ -119,9 +116,6 @@ export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
                       <span key={index} className={`w-2 h-2 rounded-full ${indicator.color}`}></span>
                     ))}
                   </div>
-                </td>
-                <td className="py-3 px-4 text-center align-middle hidden md:table-cell">
-                  {goalDiff > 0 ? `+${goalDiff}` : goalDiff}
                 </td>
               </tr>
             );
