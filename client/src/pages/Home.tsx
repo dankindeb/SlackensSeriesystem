@@ -86,7 +86,7 @@ export default function Home() {
     <div className="bg-white text-[#333333] font-sans min-h-screen flex flex-col">
       <Header />
 
-      <main className="container mx-auto px-4 py-8 md:px-8 flex-1">
+      <main className="max-w-[1800px] mx-auto px-4 py-8 md:px-8 flex-1">
         <DivisionTabs
           activeDivision={activeDivision}
           onDivisionChange={handleDivisionChange}
