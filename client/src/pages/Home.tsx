@@ -78,18 +78,6 @@ export default function Home() {
           onDivisionChange={handleDivisionChange} 
         />
 
-        <div className="flex justify-end mb-6">
-          <Button
-            variant="ghost"
-            className="text-[#004B87] hover:text-opacity-80 flex items-center"
-            onClick={handleRefreshData}
-            disabled={isRefetching}
-          >
-            <RefreshCw className="h-5 w-5 mr-1" />
-            <span className="text-sm">Uppdatera</span>
-          </Button>
-        </div>
-
         {error ? (
           <ErrorState 
             message={error instanceof Error ? error.message : "Ett fel uppstod vid hämtning av data från API:et."} 
