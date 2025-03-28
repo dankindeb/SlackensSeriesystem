@@ -1,13 +1,15 @@
-import { Team, FormIndicator } from "../types/standings";
+import { Team, FormIndicator, LeagueStandings } from "../types/standings";
 import { Card } from "@/components/ui/card";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 
 interface LeagueTableProps {
-  teams: Team[];
+  leagueData: LeagueStandings | undefined;
   isLoading: boolean;
 }
 
-export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
+export default function LeagueTable({ leagueData, isLoading }: LeagueTableProps) {
+  const teams = leagueData?.teams || [];
+
   // Parse form string (e.g., "WDLWW" into array of FormIndicator objects)
   const parseFormSequence = (currentPos: number, lastPos: number | null): FormIndicator[] => {
     if (lastPos === null) return [];
@@ -42,7 +44,15 @@ export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
     );
   }
 
-  
+  if (!leagueData || teams.length === 0) {
+    return (
+      <div className="mb-8">
+        <Card className="p-4 text-center">
+          <p>Ingen data tillgänglig för denna liga.</p>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="mb-8 overflow-x-auto">
@@ -64,7 +74,6 @@ export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
             <th className="py-3 px-4 font-medium text-sm border-b hidden md:table-cell">Manager</th>
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 hidden md:table-cell">GW</th>
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 font-semibold">P</th>
-            <th className="py-3 px-4 font-medium text-sm border-b text-center w-10 hidden lg:table-cell">Form</th>
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-10 hidden lg:table-cell">Form</th>
           </tr>
         </thead>
@@ -92,7 +101,6 @@ export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
                 </td>
                 <td className="py-3 px-4 font-medium align-middle">{team.name}</td>
                 <td className="py-3 px-4 align-middle hidden md:table-cell">{team.playerName}</td>
-                
                 <td className="py-3 px-4 text-center align-middle hidden md:table-cell">{team.eventTotal || '-'}</td>
                 <td className="py-3 px-4 text-center align-middle font-semibold">{team.total}</td>
                 <td className="py-3 px-4 text-center align-middle hidden lg:table-cell">

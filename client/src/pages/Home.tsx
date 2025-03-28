@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import { useStandings, useRefreshStandings, useDivisions } from "../hooks/useStandings";
+import { useStandings, useAllStandings, useRefreshStandings, useDivisions } from "../hooks/useStandings";
 import { useApiStatus } from "../hooks/useApiStatus";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import DivisionTabs from "../components/DivisionTabs";
-import LeagueTable from "../components/LeagueTable";
+import MultiLeagueDisplay from "../components/MultiLeagueDisplay";
 
 import LoadingState from "../components/LoadingState";
 import ErrorState from "../components/ErrorState";
@@ -24,14 +24,29 @@ export default function Home() {
     }
   }, [divisions, activeDivision]);
 
+  // Get all leagues for the division (new endpoint)
   const { 
-    data: standings, 
-    isLoading: isLoadingStandings, 
-    error: standingsError,
-    refetch: refetchStandings
+    data: allLeagues, 
+    isLoading: isLoadingAllLeagues, 
+    error: allLeaguesError,
+    refetch: refetchAllLeagues
+  } = useAllStandings(activeDivision);
+
+  // Legacy single league endpoint (keep for fallback)
+  const { 
+    data: singleLeague, 
+    isLoading: isLoadingSingleLeague, 
   } = useStandings(activeDivision);
 
   const { refreshData, isRefetching } = useRefreshStandings(activeDivision);
+  
+  const isLoading = isLoadingAllLeagues || isLoadingSingleLeague;
+  const error = allLeaguesError;
+  
+  // Fallback to single league data if allLeagues fails or is empty
+  const leaguesList = allLeagues && allLeagues.length > 0 
+    ? allLeagues 
+    : (singleLeague ? [singleLeague] : []);
 
   const handleDivisionChange = (divisionId: number) => {
     setActiveDivision(divisionId);
@@ -42,8 +57,16 @@ export default function Home() {
   };
 
   const handleRetry = () => {
-    refetchStandings();
+    refetchAllLeagues();
   };
+
+  // Get the name of the division to display in heading
+  const divisionName = activeDivision && divisions.length > 0
+    ? divisions.find(div => div.id === activeDivision)?.name || "Division"
+    : (isLoading ? "Laddar..." : "Division");
+
+  // Get the latest update timestamp from the first league
+  const lastUpdated = leaguesList.length > 0 ? leaguesList[0].lastUpdated : "-";
 
   return (
     <div className="bg-white text-[#333333] font-sans min-h-screen flex flex-col">
@@ -57,7 +80,7 @@ export default function Home() {
 
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-2xl font-semibold">
-            {standings?.division.name || (isLoadingStandings ? "Laddar..." : "Division")}
+            {divisionName}
           </h2>
           <div className="flex items-center">
             <Button
@@ -72,22 +95,20 @@ export default function Home() {
           </div>
         </div>
 
-        {standingsError ? (
+        {error ? (
           <ErrorState 
-            message={standingsError instanceof Error ? standingsError.message : "Ett fel uppstod vid hämtning av data från API:et."} 
+            message={error instanceof Error ? error.message : "Ett fel uppstod vid hämtning av data från API:et."} 
             onRetry={handleRetry} 
           />
         ) : (
-          <>
-            <LeagueTable 
-              teams={standings?.teams || []} 
-              isLoading={isLoadingStandings}
-            />
-          </>
+          <MultiLeagueDisplay 
+            leaguesList={leaguesList} 
+            isLoading={isLoading}
+          />
         )}
 
         <div className="text-sm text-gray-600 mb-6 flex flex-col gap-2">
-          <p>Senast uppdaterad: <span>{standings?.lastUpdated || "-"}</span></p>
+          <p>Senast uppdaterad: <span>{lastUpdated}</span></p>
 
           <div className="flex items-center gap-2">
             <Badge 

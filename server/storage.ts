@@ -19,6 +19,7 @@ export interface IStorage {
   
   // League standings operations
   getLeagueStandings(divisionId: number): Promise<LeagueStandings>;
+  getAllLeagueStandings(divisionId: number): Promise<LeagueStandings[]>;
 
   // Initialize data
   initializeData(): Promise<void>;
@@ -76,6 +77,13 @@ export class MemStorage implements IStorage {
       teams,
       lastUpdated: this.lastUpdated
     };
+  }
+  
+  async getAllLeagueStandings(divisionId: number): Promise<LeagueStandings[]> {
+    // For the memory storage, we'll just return a single league per division
+    // In a real implementation, we might have multiple leagues per division
+    const standings = await this.getLeagueStandings(divisionId);
+    return [standings];
   }
 
   private addTeam(teamData: InsertTeam): Team {
@@ -283,6 +291,30 @@ export class APIStorage implements IStorage {
     } catch (error) {
       console.error(`Error fetching standings for division ${divisionId} from Premier League API:`, error);
       throw new Error(`Failed to fetch standings for division ${divisionId}`);
+    }
+  }
+  
+  async getAllLeagueStandings(divisionId: number): Promise<LeagueStandings[]> {
+    try {
+      const allStandings = await PremierLeagueAPI.fetchAllLeagueStandings(divisionId);
+      
+      // Update cache with first league info (for backward compatibility)
+      if (allStandings.length > 0) {
+        const firstStandings = allStandings[0];
+        this.cache.divisions.set(firstStandings.division.id, firstStandings.division);
+        
+        // Combine all teams from all leagues for this division
+        const allTeams = allStandings.flatMap(standings => standings.teams);
+        this.cache.teams.set(divisionId, allTeams);
+        
+        // Use the last updated time from the most recent league
+        this.cache.lastUpdated = allStandings[0].lastUpdated;
+      }
+      
+      return allStandings;
+    } catch (error) {
+      console.error(`Error fetching all standings for division ${divisionId} from Premier League API:`, error);
+      throw new Error(`Failed to fetch all standings for division ${divisionId}`);
     }
   }
 

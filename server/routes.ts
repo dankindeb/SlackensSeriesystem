@@ -95,7 +95,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get league standings for a division
+  // Get league standings for a division (legacy single league endpoint)
   app.get("/api/standings/:id", async (req, res) => {
     try {
       const id = Number(req.params.id);
@@ -106,6 +106,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const activeStorage = await getStorage();
       const standings = await activeStorage.getLeagueStandings(id);
       res.json(standings);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "An unknown error occurred";
+      res.status(500).json({ message });
+    }
+  });
+  
+  // Get all league standings for a division (new multi-league endpoint)
+  app.get("/api/standings/:id/all", async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Division ID must be a number" });
+      }
+
+      const activeStorage = await getStorage();
+      const allStandings = await activeStorage.getAllLeagueStandings(id);
+      res.json(allStandings);
     } catch (error) {
       const message = error instanceof Error ? error.message : "An unknown error occurred";
       res.status(500).json({ message });
