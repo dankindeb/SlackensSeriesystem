@@ -67,7 +67,7 @@ export default function LeagueTable({
   }
 
   return (
-    <div className="mb-8 overflow-x-auto">
+    <div className="mb-8 overflow-x-auto max-w-[1200px] mx-auto">
       <table className="min-w-full bg-white border border-[#E6E6E6] text-xs">
         <thead>
           <tr className="bg-[#E6E6E6] text-[#333333] text-left">
