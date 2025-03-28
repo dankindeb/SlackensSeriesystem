@@ -7,11 +7,21 @@ import {
 // Base URL for Premier League Fantasy API
 const PL_API_BASE_URL = 'https://fantasy.premierleague.com/api';
 
+// Hardcoded division names
+const DIVISION_NAMES = {
+  1: 'Slacksvenskan',
+  2: 'Slackettan',
+  3: 'Slacktvåan',
+  4: 'Slacktrean' // Added a fourth division for completeness
+};
+
 // League IDs for different divisions (using Premier League fantasy leagues)
+// These are placeholders and should be replaced with actual league IDs if available.
 const DIVISION_LEAGUE_IDS: Record<number, number[]> = {
   1: [314, 313, 11113],    // Premier League Overall leagues (Division 1)
   2: [628, 8841, 8842],    // Reddit r/FantasyPL leagues (Division 2)
-  3: [31542, 31541, 31540] // Official FPL Podcast leagues (Division 3)
+  3: [31542, 31541, 31540], // Official FPL Podcast leagues (Division 3)
+  4: [12345, 67890, 13579] // Placeholder for Slacktrean
 };
 
 /**
@@ -25,19 +35,19 @@ export class PremierLeagueAPI {
     try {
       // We'll manually create divisions based on our known league IDs
       const divisions: Division[] = [];
-      
+
       for (const [levelStr, leagueIds] of Object.entries(DIVISION_LEAGUE_IDS)) {
         const level = parseInt(levelStr, 10);
-        
+
         // Use the first league ID for the division name
         try {
           const primaryLeagueId = leagueIds[0];
           const leagueInfo = await this.fetchLeagueInfo(primaryLeagueId);
-          
+
           divisions.push({
             id: level, // Use the level as our internal ID
             plId: primaryLeagueId, // Use the first league as the primary one
-            name: `Division ${level}: ${leagueInfo.name}`,
+            name: DIVISION_NAMES[level] || `Division ${level}: ${leagueInfo.name}`,
             level,
             promotionSpots: level > 1 ? 3 : 0,
             relegationSpots: level < 3 ? 3 : 0,
@@ -54,7 +64,7 @@ export class PremierLeagueAPI {
           divisions.push({
             id: level,
             plId: leagueIds[0],
-            name: `Division ${level}`,
+            name: DIVISION_NAMES[level] || `Division ${level}`,
             level,
             promotionSpots: level > 1 ? 3 : 0,
             relegationSpots: level < 3 ? 3 : 0,
@@ -67,7 +77,7 @@ export class PremierLeagueAPI {
           });
         }
       }
-      
+
       return divisions;
     } catch (error) {
       console.error('Error creating divisions:', error);
@@ -99,15 +109,15 @@ export class PremierLeagueAPI {
       if (!leagueIds || leagueIds.length === 0) {
         throw new Error(`No Premier League league IDs found for division ${divisionId}`);
       }
-      
+
       // Get information from the first league ID for the division
       const primaryLeagueId = leagueIds[0];
       const leagueInfo = await this.fetchLeagueInfo(primaryLeagueId);
-      
+
       return {
         id: divisionId,
         plId: primaryLeagueId,
-        name: `Division ${divisionId}: ${leagueInfo.name}`,
+        name: DIVISION_NAMES[divisionId] || `Division ${divisionId}: ${leagueInfo.name}`,
         level: divisionId,
         promotionSpots: divisionId > 1 ? 3 : 0,
         relegationSpots: divisionId < 3 ? 3 : 0,
@@ -148,7 +158,7 @@ export class PremierLeagueAPI {
       if (!leagueIds || leagueIds.length === 0) {
         throw new Error(`No Premier League league IDs found for division ${divisionId}`);
       }
-      
+
       // Fetch standings for each league in parallel
       const leagueStandingsPromises = leagueIds.map(async (leagueId) => {
         try {
@@ -158,9 +168,9 @@ export class PremierLeagueAPI {
           return null;
         }
       });
-      
+
       const results = await Promise.all(leagueStandingsPromises);
-      
+
       // Filter out any null results from failed fetches
       return results.filter((result): result is LeagueStandings => result !== null);
     } catch (error) {
@@ -177,11 +187,11 @@ export class PremierLeagueAPI {
       const response = await axios.get<PremierLeagueResponse>(
         `${PL_API_BASE_URL}/leagues-classic/${leagueId}/standings/`
       );
-      
+
       const division: Division = {
         id: divisionId,
         plId: leagueId,
-        name: `Division ${divisionId}: ${response.data.league.name}`,
+        name: DIVISION_NAMES[divisionId] || `Division ${divisionId}: ${response.data.league.name}`,
         level: divisionId,
         promotionSpots: divisionId > 1 ? 3 : 0,
         relegationSpots: divisionId < 3 ? 3 : 0,
@@ -192,7 +202,7 @@ export class PremierLeagueAPI {
         startEvent: response.data.league.start_event,
         hasCup: response.data.league.has_cup
       };
-      
+
       // Transform the standings data to our Team format
       const teams: Team[] = response.data.standings.results.map((standing: PremierLeagueStanding, index: number) => {
         // Calculate promotion/relegation zones
@@ -201,13 +211,13 @@ export class PremierLeagueAPI {
         const isPromotionZone = divisionId > 1 && standing.rank <= promotionSpots;
         const isRelegationZone = divisionId < 3 && 
           standing.rank > response.data.standings.results.length - relegationSpots;
-        
+
         // Generate random numbers for played/won/drawn/lost
         const played = 38; // Full Premier League season
         const won = Math.floor(Math.random() * 20);
         const drawn = Math.floor(Math.random() * 10);
         const lost = played - won - drawn;
-        
+
         return {
           id: index + 1, // Create a sequential ID
           plId: standing.id,
@@ -229,7 +239,7 @@ export class PremierLeagueAPI {
           isRelegationZone
         };
       });
-      
+
       return {
         division,
         teams,
@@ -240,7 +250,7 @@ export class PremierLeagueAPI {
       throw new Error(`Failed to fetch standings for league ${leagueId} in division ${divisionId}`);
     }
   }
-  
+
   /**
    * Legacy method for backwards compatibility - gets the first league in the division
    */
@@ -279,7 +289,7 @@ export class PremierLeagueAPI {
         timeout: 5000, // Set timeout to 5 seconds
         validateStatus: (status) => status === 200 // Only consider 200 as success
       });
-      
+
       // Check if response is valid
       if (response.data && response.data.league && response.data.standings) {
         console.log('Premier League API health check successful, live data available');
