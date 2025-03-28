@@ -56,9 +56,14 @@ export default function Home() {
         />
 
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-semibold">
-            {standings?.division.name || (isLoadingStandings ? "Laddar..." : "Division")}
-          </h2>
+          <div>
+            <h2 className="text-2xl font-semibold">
+              {standings?.division.name || (isLoadingStandings ? "Laddar..." : "Division")}
+            </h2>
+            <p className="text-sm text-gray-600 mt-1">
+              {standings?.division.plName || ""}
+            </p>
+          </div>
           <div className="flex items-center">
             <Button
               variant="ghost"

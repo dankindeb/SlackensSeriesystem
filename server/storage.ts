@@ -108,20 +108,27 @@ export class MemStorage implements IStorage {
     });
 
     const division2 = this.addDivision({
+      name: "Slacksvenskan",
+      level: 1,
+      promotionSpots: 3,
+      relegationSpots: 3
+    });
+
+    const division3 = this.addDivision({
       name: "Slackettan",
       level: 2,
       promotionSpots: 3,
       relegationSpots: 3
     });
 
-    const division3 = this.addDivision({
+    const division4 = this.addDivision({
       name: "Slacktvåan",
       level: 3,
       promotionSpots: 3,
       relegationSpots: 3
     });
 
-    const division4 = this.addDivision({
+    const division5 = this.addDivision({
       name: "Slacktrean",
       level: 4,
       promotionSpots: 3,
