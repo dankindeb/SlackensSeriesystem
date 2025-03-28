@@ -35,7 +35,7 @@ export default function MultiLeagueDisplay({ leaguesList, isLoading }: MultiLeag
       {leaguesList.map((league) => (
         <div key={league.division.plId} className="bg-white rounded-lg shadow">
           <h2 className="p-4 text-lg font-semibold border-b">
-            {league.division.name}
+            {league.division.name.split(': ')[1] || league.division.name}
           </h2>
           <LeagueTable leagueData={league} isLoading={false} />
         </div>
