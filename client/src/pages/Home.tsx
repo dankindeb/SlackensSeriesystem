@@ -5,7 +5,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import DivisionTabs from "../components/DivisionTabs";
 import LeagueTable from "../components/LeagueTable";
-//import TableLegend from "../components/TableLegend"; // Removed import
+import TableLegend from "../components/TableLegend";
 import LoadingState from "../components/LoadingState";
 import ErrorState from "../components/ErrorState";
 import { RefreshCw, Wifi, WifiOff } from "lucide-react";
@@ -78,13 +78,16 @@ export default function Home() {
             onRetry={handleRetry} 
           />
         ) : (
-          <LeagueTable 
-            teams={standings?.teams || []} 
-            isLoading={isLoadingStandings}
-          />
+          <>
+            <LeagueTable 
+              teams={standings?.teams || []} 
+              isLoading={isLoadingStandings}
+            />
+            {!isLoadingStandings && standings?.teams.length > 0 && (
+              <TableLegend />
+            )}
+          </>
         )}
-
-        {/* TableLegend removed */}
 
         <div className="text-sm text-gray-600 mb-6 flex flex-col gap-2">
           <p>Senast uppdaterad: <span>{standings?.lastUpdated || "-"}</span></p>

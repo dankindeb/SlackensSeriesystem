@@ -7,7 +7,7 @@ import {
   type InsertDivision,
   type LeagueStandings
 } from "@shared/schema";
-import { AllsvenskanFantasyAPI } from "./api";
+import { PremierLeagueAPI } from "./api";
 
 export interface IStorage {
   // Team operations
@@ -213,12 +213,12 @@ export class APIStorage implements IStorage {
   }
 
   async isAPIAvailable(): Promise<boolean> {
-    return await AllsvenskanFantasyAPI.healthCheck();
+    return await PremierLeagueAPI.healthCheck();
   }
 
   async getAllDivisions(): Promise<Division[]> {
     try {
-      const divisions = await AllsvenskanFantasyAPI.fetchDivisions();
+      const divisions = await PremierLeagueAPI.fetchDivisions();
       
       // Update cache
       for (const division of divisions) {
@@ -227,7 +227,7 @@ export class APIStorage implements IStorage {
       
       return divisions;
     } catch (error) {
-      console.error('Error fetching divisions from API:', error);
+      console.error('Error fetching divisions from Premier League API:', error);
       throw new Error('Failed to fetch divisions');
     }
   }
@@ -239,14 +239,14 @@ export class APIStorage implements IStorage {
     }
     
     try {
-      const division = await AllsvenskanFantasyAPI.fetchDivision(id);
+      const division = await PremierLeagueAPI.fetchDivision(id);
       
       // Update cache
       this.cache.divisions.set(division.id, division);
       
       return division;
     } catch (error) {
-      console.error(`Error fetching division ${id} from API:`, error);
+      console.error(`Error fetching division ${id} from Premier League API:`, error);
       throw new Error(`Failed to fetch division ${id}`);
     }
   }
@@ -258,21 +258,21 @@ export class APIStorage implements IStorage {
     }
     
     try {
-      const teams = await AllsvenskanFantasyAPI.fetchTeamsByDivision(divisionId);
+      const teams = await PremierLeagueAPI.fetchTeamsByDivision(divisionId);
       
       // Update cache
       this.cache.teams.set(divisionId, teams);
       
       return teams;
     } catch (error) {
-      console.error(`Error fetching teams for division ${divisionId} from API:`, error);
+      console.error(`Error fetching teams for division ${divisionId} from Premier League API:`, error);
       throw new Error(`Failed to fetch teams for division ${divisionId}`);
     }
   }
 
   async getLeagueStandings(divisionId: number): Promise<LeagueStandings> {
     try {
-      const standings = await AllsvenskanFantasyAPI.fetchLeagueStandings(divisionId);
+      const standings = await PremierLeagueAPI.fetchLeagueStandings(divisionId);
       
       // Update caches
       this.cache.divisions.set(standings.division.id, standings.division);
@@ -281,7 +281,7 @@ export class APIStorage implements IStorage {
       
       return standings;
     } catch (error) {
-      console.error(`Error fetching standings for division ${divisionId} from API:`, error);
+      console.error(`Error fetching standings for division ${divisionId} from Premier League API:`, error);
       throw new Error(`Failed to fetch standings for division ${divisionId}`);
     }
   }
