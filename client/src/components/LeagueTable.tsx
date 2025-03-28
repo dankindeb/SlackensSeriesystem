@@ -16,9 +16,10 @@ export default function LeagueTable({
   const { data: currentGameweek } = useGameweek();
 
   const handleRowClick = (entry: number | null) => {
-    if (entry && currentGameweek) {
+    if (entry && currentGameweek && currentGameweek > 1) {
+      const previousGameweek = currentGameweek - 1;
       window.open(
-        `https://fantasy.premierleague.com/entry/${entry}/event/${currentGameweek}`,
+        `https://fantasy.premierleague.com/entry/${entry}/event/${previousGameweek}`,
         '_blank'
       );
     }
