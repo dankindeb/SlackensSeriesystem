@@ -1,6 +1,7 @@
 import { Team, FormIndicator, LeagueStandings } from "../types/standings";
 import { Card } from "@/components/ui/card";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
+import { useGameweek } from "../hooks/useGameweek";
 
 interface LeagueTableProps {
   leagueData: LeagueStandings | undefined;
@@ -12,6 +13,16 @@ export default function LeagueTable({
   isLoading,
 }: LeagueTableProps) {
   const teams = leagueData?.teams || [];
+  const { data: currentGameweek } = useGameweek();
+
+  const handleRowClick = (entry: number | null) => {
+    if (entry && currentGameweek) {
+      window.open(
+        `https://fantasy.premierleague.com/entry/${entry}/event/${currentGameweek}`,
+        '_blank'
+      );
+    }
+  };
 
   // Parse form string (e.g., "WDLWW" into array of FormIndicator objects)
   const parseFormSequence = (
@@ -93,7 +104,8 @@ export default function LeagueTable({
             return (
               <tr
                 key={team.id}
-                className="hover:bg-[#E6E6E6] hover:bg-opacity-30 border-b border-[#E6E6E6]"
+                className="hover:bg-[#E6E6E6] hover:bg-opacity-30 border-b border-[#E6E6E6] cursor-pointer"
+                onClick={() => handleRowClick(team.entry)}
               >
                 <td className="py-2 px-3 align-middle">
                   <div className="flex items-center">
