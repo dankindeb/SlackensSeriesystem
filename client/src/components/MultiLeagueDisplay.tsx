@@ -38,8 +38,9 @@ export default function MultiLeagueDisplay({
       {leaguesList.map((league) => (
         <div key={league.division.plId} className="bg-white rounded-lg shadow">
           <div className="p-4">
-            <h2 className="text-lg font-semibold">{league.division.name}</h2>
-            <p className="text-sm text-gray-600 mt-1">{league.league?.name || 'No league name'}</p>
+            <h2 className="text-lg font-semibold">
+              {league.league?.name || "No league name"}
+            </h2>
           </div>
           <LeagueTable leagueData={league} isLoading={false} />
         </div>
