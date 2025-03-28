@@ -13,24 +13,24 @@ export default function LeagueTable({ leagueData, isLoading }: LeagueTableProps)
   // Parse form string (e.g., "WDLWW" into array of FormIndicator objects)
   const parseFormSequence = (currentPos: number, lastPos: number | null): FormIndicator[] => {
     if (lastPos === null) return [];
-    
+
     // Win if moved up, Loss if moved down, Draw if stayed same
     const result = currentPos < lastPos ? 'W' : currentPos > lastPos ? 'L' : 'D';
     const color = result === 'W' ? 'bg-green-500' : result === 'L' ? 'bg-red-500' : 'bg-yellow-500';
-    
+
     return [{ result, color }];
   };
-  
+
   // Helper to render position change
   const renderPositionChange = (current: number, previous: number | null) => {
     if (previous === null || current === previous) {
       return <Minus className="h-3 w-3 text-gray-400" />;
     }
-    
+
     if (current < previous) {
       return <TrendingUp className="h-3 w-3 text-green-500" />;
     }
-    
+
     return <TrendingDown className="h-3 w-3 text-red-500" />;
   };
 
@@ -74,7 +74,6 @@ export default function LeagueTable({ leagueData, isLoading }: LeagueTableProps)
             <th className="py-3 px-4 font-medium text-sm border-b hidden md:table-cell">Manager</th>
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 hidden md:table-cell">GW</th>
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 font-semibold">P</th>
-            <th className="py-3 px-4 font-medium text-sm border-b text-center w-10 hidden lg:table-cell">Form</th>
           </tr>
         </thead>
         <tbody>
@@ -103,13 +102,6 @@ export default function LeagueTable({ leagueData, isLoading }: LeagueTableProps)
                 <td className="py-3 px-4 align-middle hidden md:table-cell">{team.playerName}</td>
                 <td className="py-3 px-4 text-center align-middle hidden md:table-cell">{team.eventTotal || '-'}</td>
                 <td className="py-3 px-4 text-center align-middle font-semibold">{team.total}</td>
-                <td className="py-3 px-4 text-center align-middle hidden lg:table-cell">
-                  <div className="flex justify-center space-x-1">
-                    {formIndicators.map((indicator, index) => (
-                      <span key={index} className={`w-2 h-2 rounded-full ${indicator.color}`}></span>
-                    ))}
-                  </div>
-                </td>
               </tr>
             );
           })}
