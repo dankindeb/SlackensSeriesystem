@@ -5,7 +5,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import DivisionTabs from "../components/DivisionTabs";
 import LeagueTable from "../components/LeagueTable";
-import TableLegend from "../components/TableLegend";
+
 import LoadingState from "../components/LoadingState";
 import ErrorState from "../components/ErrorState";
 import { RefreshCw, Wifi, WifiOff } from "lucide-react";
@@ -83,9 +83,6 @@ export default function Home() {
               teams={standings?.teams || []} 
               isLoading={isLoadingStandings}
             />
-            {!isLoadingStandings && standings?.teams.length > 0 && (
-              <TableLegend />
-            )}
           </>
         )}
 
