@@ -9,26 +9,14 @@ interface LeagueTableProps {
 
 export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
   // Parse form string (e.g., "WDLWW" into array of FormIndicator objects)
-  const parseFormSequence = (formSequence: string): FormIndicator[] => {
-    if (!formSequence) return [];
+  const parseFormSequence = (currentPos: number, lastPos: number | null): FormIndicator[] => {
+    if (lastPos === null) return [];
     
-    return formSequence.split('').map(result => {
-      let color = '';
-      switch (result) {
-        case 'W':
-          color = 'bg-green-500';
-          break;
-        case 'D':
-          color = 'bg-yellow-500';
-          break;
-        case 'L':
-          color = 'bg-red-500';
-          break;
-        default:
-          color = 'bg-gray-300';
-      }
-      return { result: result as 'W' | 'D' | 'L', color };
-    });
+    // Win if moved up, Loss if moved down, Draw if stayed same
+    const result = currentPos < lastPos ? 'W' : currentPos > lastPos ? 'L' : 'D';
+    const color = result === 'W' ? 'bg-green-500' : result === 'L' ? 'bg-red-500' : 'bg-yellow-500';
+    
+    return [{ result, color }];
   };
   
   // Helper to render position change
@@ -82,7 +70,7 @@ export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
         </thead>
         <tbody>
           {teams.map((team) => {
-            const formIndicators = parseFormSequence(team.form || '');
+            const formIndicators = parseFormSequence(team.position, team.lastPosition);
             return (
               <tr key={team.id} className="hover:bg-[#E6E6E6] hover:bg-opacity-30 border-b border-[#E6E6E6]">
                 <td className="py-3 px-4 align-middle">
