@@ -54,11 +54,7 @@ export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
     );
   }
 
-  // Calculate goal difference for display (PL API doesn't provide this directly)
-  const calculateGoalDifference = (won: number, drawn: number, lost: number) => {
-    // This is just an estimate since we don't have goals data
-    return won * 2 - lost;
-  };
+  
 
   return (
     <div className="mb-8 overflow-x-auto">
@@ -114,10 +110,7 @@ export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
                 </td>
                 <td className="py-3 px-4 font-medium align-middle">{team.name}</td>
                 <td className="py-3 px-4 align-middle hidden md:table-cell">{team.playerName}</td>
-                <td className="py-3 px-4 text-center align-middle hidden sm:table-cell">{team.played}</td>
-                <td className="py-3 px-4 text-center align-middle hidden sm:table-cell">{team.won}</td>
-                <td className="py-3 px-4 text-center align-middle hidden sm:table-cell">{team.drawn}</td>
-                <td className="py-3 px-4 text-center align-middle hidden sm:table-cell">{team.lost}</td>
+                
                 <td className="py-3 px-4 text-center align-middle hidden md:table-cell">{team.eventTotal || '-'}</td>
                 <td className="py-3 px-4 text-center align-middle font-semibold">{team.total}</td>
                 <td className="py-3 px-4 text-center align-middle hidden lg:table-cell">

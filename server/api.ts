@@ -184,10 +184,6 @@ export class PremierLeagueAPI {
           entry: standing.entry,
           hasPlayed: standing.has_played,
           // Default values for these fields
-          played: 38, // Assuming a full Premier League season
-          won: Math.floor(Math.random() * 20), // Random stats for display
-          drawn: Math.floor(Math.random() * 10),
-          lost: Math.floor(Math.random() * 10),
           form: this.generateRandomForm(),
           isPromotionZone,
           isRelegationZone

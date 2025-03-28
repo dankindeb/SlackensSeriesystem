@@ -33,22 +33,7 @@ export default function TableLegend() {
           <span className="font-medium">Manager</span>
           <span>Spelarens namn</span>
         </div>
-        <div className="flex flex-col">
-          <span className="font-medium">S</span>
-          <span>Spelade matcher</span>
-        </div>
-        <div className="flex flex-col">
-          <span className="font-medium">V</span>
-          <span>Vinster</span>
-        </div>
-        <div className="flex flex-col">
-          <span className="font-medium">O</span>
-          <span>Oavgjorda</span>
-        </div>
-        <div className="flex flex-col">
-          <span className="font-medium">F</span>
-          <span>Förluster</span>
-        </div>
+        
         <div className="flex flex-col">
           <span className="font-medium">GW</span>
           <span>Poäng denna vecka</span>

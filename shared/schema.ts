@@ -15,12 +15,8 @@ export const teams = pgTable("teams", {
   total: integer("total").notNull(),             // Total points (used as 'points')
   entry: integer("entry"),                       // Entry ID
   hasPlayed: boolean("has_played").default(true),
-  
+
   // We'll calculate these for display consistency with our original design
-  played: integer("played").default(0),
-  won: integer("won").default(0),
-  drawn: integer("drawn").default(0),
-  lost: integer("lost").default(0),
   form: text("form").default(''),
   isPromotionZone: boolean("is_promotion_zone").default(false),
   isRelegationZone: boolean("is_relegation_zone").default(false),
