@@ -15,8 +15,14 @@ export function useGameweek() {
     queryFn: async () => {
       const response = await fetch("https://fantasy.premierleague.com/api/bootstrap-static/");
       const data: BootstrapStatic = await response.json();
-      const currentGameweek = data.events.find(event => event.current)?.id || 
-                            data.events.filter(event => event.finished).length;
+      
+      // Find current gameweek or get the last finished gameweek
+      const currentGameweek = data.events.findIndex(event => event.current);
+      if (currentGameweek === -1) {
+        // If no current gameweek, get the last finished one
+        const lastFinished = data.events.filter(event => event.finished).length;
+        return lastFinished;
+      }
       return currentGameweek;
     },
     staleTime: 1000 * 60 * 60, // Cache for 1 hour
