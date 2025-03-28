@@ -78,21 +78,16 @@ export default function Home() {
           onDivisionChange={handleDivisionChange} 
         />
 
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-semibold">
-            {divisionName}
-          </h2>
-          <div className="flex items-center">
-            <Button
-              variant="ghost"
-              className="text-[#004B87] hover:text-opacity-80 flex items-center"
-              onClick={handleRefreshData}
-              disabled={isRefetching}
-            >
-              <RefreshCw className="h-5 w-5 mr-1" />
-              <span className="text-sm">Uppdatera</span>
-            </Button>
-          </div>
+        <div className="flex justify-end mb-6">
+          <Button
+            variant="ghost"
+            className="text-[#004B87] hover:text-opacity-80 flex items-center"
+            onClick={handleRefreshData}
+            disabled={isRefetching}
+          >
+            <RefreshCw className="h-5 w-5 mr-1" />
+            <span className="text-sm">Uppdatera</span>
+          </Button>
         </div>
 
         {error ? (
