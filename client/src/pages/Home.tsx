@@ -107,7 +107,19 @@ export default function Home() {
 
         <div className="text-sm text-gray-600 mb-6 flex flex-col gap-2">
           <p>
-            Senast uppdaterad: <span>{lastUpdated}</span>
+            Senast uppdaterad:{" "}
+            <span>
+              {lastUpdated
+                ? new Date(lastUpdated).toLocaleString("sv-SE", {
+                    timeZone: "Europe/Stockholm",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })
+                : ""}
+            </span>
           </p>
 
           <div className="flex items-center gap-2">
