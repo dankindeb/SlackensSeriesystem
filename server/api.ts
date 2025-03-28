@@ -251,12 +251,6 @@ export class PremierLeagueAPI {
             standing.rank >
               response.data.standings.results.length - relegationSpots;
 
-          // Generate random numbers for played/won/drawn/lost
-          const played = 38; // Full Premier League season
-          const won = Math.floor(Math.random() * 20);
-          const drawn = Math.floor(Math.random() * 10);
-          const lost = played - won - drawn;
-
           return {
             id: index + 1, // Create a sequential ID
             plId: standing.id,
@@ -269,11 +263,6 @@ export class PremierLeagueAPI {
             total: standing.total,
             entry: standing.entry,
             hasPlayed: standing.has_played,
-            played,
-            won,
-            drawn,
-            lost,
-            form: this.generateRandomForm(),
             isPromotionZone,
             isRelegationZone,
           };
@@ -318,17 +307,7 @@ export class PremierLeagueAPI {
     }
   }
 
-  /**
-   * Generate a random form string for display purposes
-   */
-  private static generateRandomForm(): string {
-    const forms = ["W", "D", "L"];
-    let result = "";
-    for (let i = 0; i < 5; i++) {
-      result += forms[Math.floor(Math.random() * forms.length)];
-    }
-    return result;
-  }
+  
 
   /**
    * Performs a health check on the API

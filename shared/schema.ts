@@ -16,8 +16,7 @@ export const teams = pgTable("teams", {
   entry: integer("entry"),                       // Entry ID
   hasPlayed: boolean("has_played").default(true),
 
-  // We'll calculate these for display consistency with our original design
-  form: text("form").default(''),
+  // Status flags
   isPromotionZone: boolean("is_promotion_zone").default(false),
   isRelegationZone: boolean("is_relegation_zone").default(false),
 });
