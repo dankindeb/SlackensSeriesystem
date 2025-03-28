@@ -4,12 +4,17 @@ export default function Footer() {
       <div className="container mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-4 md:mb-0">
-            <p className="text-sm">&copy; 2023 Slackens Seriesystem - Allsvenskan Fantasy</p>
+            <p className="text-sm">
+              Slackens Seriesystem - Allsvenskan Fantasy
+            </p>
           </div>
           <div className="flex space-x-4">
-            <a href="#" className="text-white hover:text-[#FFCD00] transition-colors">Om oss</a>
-            <a href="#" className="text-white hover:text-[#FFCD00] transition-colors">Regler</a>
-            <a href="#" className="text-white hover:text-[#FFCD00] transition-colors">Kontakt</a>
+            <a
+              href="https://www.fantasyguiden.se/slack"
+              className="text-white hover:text-[#FFCD00] transition-colors"
+            >
+              Om Fantasyguiden Slack
+            </a>
           </div>
         </div>
       </div>

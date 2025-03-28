@@ -1,5 +1,10 @@
 import { useState, useEffect } from "react";
-import { useStandings, useAllStandings, useRefreshStandings, useDivisions } from "../hooks/useStandings";
+import {
+  useStandings,
+  useAllStandings,
+  useRefreshStandings,
+  useDivisions,
+} from "../hooks/useStandings";
 import { useApiStatus } from "../hooks/useApiStatus";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -19,34 +24,40 @@ export default function Home() {
 
   // Set default active division when divisions are loaded
   useEffect(() => {
-    if (divisions && Array.isArray(divisions) && divisions.length > 0 && activeDivision === 0) {
+    if (
+      divisions &&
+      Array.isArray(divisions) &&
+      divisions.length > 0 &&
+      activeDivision === 0
+    ) {
       setActiveDivision(divisions[0].id);
     }
   }, [divisions, activeDivision]);
 
   // Get all leagues for the division (new endpoint)
-  const { 
-    data: allLeagues, 
-    isLoading: isLoadingAllLeagues, 
+  const {
+    data: allLeagues,
+    isLoading: isLoadingAllLeagues,
     error: allLeaguesError,
-    refetch: refetchAllLeagues
+    refetch: refetchAllLeagues,
   } = useAllStandings(activeDivision);
 
   // Legacy single league endpoint (keep for fallback)
-  const { 
-    data: singleLeague, 
-    isLoading: isLoadingSingleLeague, 
-  } = useStandings(activeDivision);
+  const { data: singleLeague, isLoading: isLoadingSingleLeague } =
+    useStandings(activeDivision);
 
   const { refreshData, isRefetching } = useRefreshStandings(activeDivision);
-  
+
   const isLoading = isLoadingAllLeagues || isLoadingSingleLeague;
   const error = allLeaguesError;
-  
+
   // Fallback to single league data if allLeagues fails or is empty
-  const leaguesList = allLeagues && allLeagues.length > 0 
-    ? allLeagues 
-    : (singleLeague ? [singleLeague] : []);
+  const leaguesList =
+    allLeagues && allLeagues.length > 0
+      ? allLeagues
+      : singleLeague
+        ? [singleLeague]
+        : [];
 
   const handleDivisionChange = (divisionId: number) => {
     setActiveDivision(divisionId);
@@ -61,9 +72,12 @@ export default function Home() {
   };
 
   // Get the name of the division to display in heading
-  const divisionName = activeDivision && divisions.length > 0
-    ? divisions.find(div => div.id === activeDivision)?.name || "Division"
-    : (isLoading ? "Laddar..." : "Division");
+  const divisionName =
+    activeDivision && divisions.length > 0
+      ? divisions.find((div) => div.id === activeDivision)?.name || "Division"
+      : isLoading
+        ? "Laddar..."
+        : "Division";
 
   // Get the latest update timestamp from the first league
   const lastUpdated = leaguesList.length > 0 ? leaguesList[0].lastUpdated : "-";
@@ -73,30 +87,37 @@ export default function Home() {
       <Header />
 
       <main className="container mx-auto px-4 py-8 md:px-8 flex-1">
-        <DivisionTabs 
-          activeDivision={activeDivision} 
-          onDivisionChange={handleDivisionChange} 
+        <DivisionTabs
+          activeDivision={activeDivision}
+          onDivisionChange={handleDivisionChange}
         />
 
         {error ? (
-          <ErrorState 
-            message={error instanceof Error ? error.message : "Ett fel uppstod vid hämtning av data från API:et."} 
-            onRetry={handleRetry} 
+          <ErrorState
+            message={
+              error instanceof Error
+                ? error.message
+                : "Ett fel uppstod vid hämtning av data från API:et."
+            }
+            onRetry={handleRetry}
           />
         ) : (
-          <MultiLeagueDisplay 
-            leaguesList={leaguesList} 
-            isLoading={isLoading}
-          />
+          <MultiLeagueDisplay leaguesList={leaguesList} isLoading={isLoading} />
         )}
 
         <div className="text-sm text-gray-600 mb-6 flex flex-col gap-2">
-          <p>Senast uppdaterad: <span>{lastUpdated}</span></p>
+          <p>
+            Senast uppdaterad: <span>{lastUpdated}</span>
+          </p>
 
           <div className="flex items-center gap-2">
-            <Badge 
+            <Badge
               variant="outline"
-              className={apiStatus.isConnected ? "bg-green-100 text-green-800 hover:bg-green-100" : "bg-amber-100 text-amber-800 hover:bg-amber-100"}
+              className={
+                apiStatus.isConnected
+                  ? "bg-green-100 text-green-800 hover:bg-green-100"
+                  : "bg-amber-100 text-amber-800 hover:bg-amber-100"
+              }
             >
               {apiStatus.isConnected ? (
                 <>
