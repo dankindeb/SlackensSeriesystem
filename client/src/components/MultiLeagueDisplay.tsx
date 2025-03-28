@@ -7,7 +7,10 @@ interface MultiLeagueDisplayProps {
   isLoading: boolean;
 }
 
-export default function MultiLeagueDisplay({ leaguesList, isLoading }: MultiLeagueDisplayProps) {
+export default function MultiLeagueDisplay({
+  leaguesList,
+  isLoading,
+}: MultiLeagueDisplayProps) {
   // Initialize state with a default value
   const [activeLeague, setActiveLeague] = useState<string>("0");
 
@@ -34,9 +37,7 @@ export default function MultiLeagueDisplay({ leaguesList, isLoading }: MultiLeag
     <div className="space-y-8 overflow-auto">
       {leaguesList.map((league) => (
         <div key={league.division.plId} className="bg-white rounded-lg shadow">
-          <h2 className="p-4 text-lg font-semibold border-b">
-            {league.league?.name || 'League'}
-          </h2>
+          <h2 className="p-4 text-lg font-semibold border-b">{league.name}</h2>
           <LeagueTable leagueData={league} isLoading={false} />
         </div>
       ))}
