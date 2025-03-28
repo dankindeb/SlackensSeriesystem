@@ -74,12 +74,9 @@ export default function LeagueTable({ teams, isLoading }: LeagueTableProps) {
             <th className="py-3 px-4 font-medium text-sm border-b w-14">#</th>
             <th className="py-3 px-4 font-medium text-sm border-b">Lag</th>
             <th className="py-3 px-4 font-medium text-sm border-b hidden md:table-cell">Manager</th>
-            <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 hidden sm:table-cell">S</th>
-            <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 hidden sm:table-cell">V</th>
-            <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 hidden sm:table-cell">O</th>
-            <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 hidden sm:table-cell">F</th>
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 hidden md:table-cell">GW</th>
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 font-semibold">P</th>
+            <th className="py-3 px-4 font-medium text-sm border-b text-center w-10 hidden lg:table-cell">Form</th>
             <th className="py-3 px-4 font-medium text-sm border-b text-center w-10 hidden lg:table-cell">Form</th>
           </tr>
         </thead>
