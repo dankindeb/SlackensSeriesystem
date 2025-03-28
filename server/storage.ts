@@ -138,43 +138,43 @@ export class MemStorage implements IStorage {
 
     // Sample teams for Division 1
     const division1Teams = [
-      { name: "IFK Göteborg Fans", position: 1, played: 14, won: 10, drawn: 3, lost: 1, goalsFor: 37, goalsAgainst: 12, goalDifference: 25, points: 33, formSequence: "WWYWY", isPromotionZone: true, isRelegationZone: false },
-      { name: "Malmö FF United", position: 2, played: 14, won: 9, drawn: 2, lost: 3, goalsFor: 28, goalsAgainst: 14, goalDifference: 14, points: 29, formSequence: "WWWLD", isPromotionZone: true, isRelegationZone: false },
-      { name: "AIK Stars", position: 3, played: 14, won: 8, drawn: 3, lost: 3, goalsFor: 24, goalsAgainst: 15, goalDifference: 9, points: 27, formSequence: "WDWDW", isPromotionZone: true, isRelegationZone: false },
-      { name: "Djurgården Tigers", position: 4, played: 14, won: 7, drawn: 4, lost: 3, goalsFor: 22, goalsAgainst: 16, goalDifference: 6, points: 25, formSequence: "DWDWL", isPromotionZone: false, isRelegationZone: false },
-      { name: "Hammarby Fighters", position: 5, played: 14, won: 7, drawn: 2, lost: 5, goalsFor: 25, goalsAgainst: 20, goalDifference: 5, points: 23, formSequence: "LWWLW", isPromotionZone: false, isRelegationZone: false },
-      { name: "Elfsborg Eagles", position: 6, played: 14, won: 6, drawn: 3, lost: 5, goalsFor: 18, goalsAgainst: 16, goalDifference: 2, points: 21, formSequence: "WDLLW", isPromotionZone: false, isRelegationZone: false },
-      { name: "Norrköping Knights", position: 7, played: 14, won: 5, drawn: 4, lost: 5, goalsFor: 20, goalsAgainst: 21, goalDifference: -1, points: 19, formSequence: "DWLDD", isPromotionZone: false, isRelegationZone: false },
-      { name: "Helsingborg Heroes", position: 8, played: 14, won: 4, drawn: 5, lost: 5, goalsFor: 17, goalsAgainst: 19, goalDifference: -2, points: 17, formSequence: "DDWLD", isPromotionZone: false, isRelegationZone: false },
-      { name: "Häcken Hunters", position: 9, played: 14, won: 4, drawn: 4, lost: 6, goalsFor: 16, goalsAgainst: 20, goalDifference: -4, points: 16, formSequence: "LDLWW", isPromotionZone: false, isRelegationZone: false },
-      { name: "Kalmar FF Lions", position: 10, played: 14, won: 3, drawn: 4, lost: 7, goalsFor: 14, goalsAgainst: 22, goalDifference: -8, points: 13, formSequence: "LLDLD", isPromotionZone: false, isRelegationZone: true },
-      { name: "Örebro Owls", position: 11, played: 14, won: 3, drawn: 3, lost: 8, goalsFor: 12, goalsAgainst: 24, goalDifference: -12, points: 12, formSequence: "LDLLL", isPromotionZone: false, isRelegationZone: true },
-      { name: "Sirius Wolves", position: 12, played: 14, won: 1, drawn: 5, lost: 8, goalsFor: 11, goalsAgainst: 28, goalDifference: -17, points: 8, formSequence: "DLLDL", isPromotionZone: false, isRelegationZone: true }
+      { name: "IFK Göteborg Fans", position: 1, points: 33, isPromotionZone: true, isRelegationZone: false },
+      { name: "Malmö FF United", position: 2, points: 29, isPromotionZone: true, isRelegationZone: false },
+      { name: "AIK Stars", position: 3, points: 27, isPromotionZone: true, isRelegationZone: false },
+      { name: "Djurgården Tigers", position: 4, points: 25, isPromotionZone: false, isRelegationZone: false },
+      { name: "Hammarby Fighters", position: 5, points: 23, isPromotionZone: false, isRelegationZone: false },
+      { name: "Elfsborg Eagles", position: 6, points: 21, isPromotionZone: false, isRelegationZone: false },
+      { name: "Norrköping Knights", position: 7, points: 19, isPromotionZone: false, isRelegationZone: false },
+      { name: "Helsingborg Heroes", position: 8, points: 17, isPromotionZone: false, isRelegationZone: false },
+      { name: "Häcken Hunters", position: 9, points: 16, isPromotionZone: false, isRelegationZone: false },
+      { name: "Kalmar FF Lions", position: 10, points: 13, isPromotionZone: false, isRelegationZone: true },
+      { name: "Örebro Owls", position: 11, points: 12, isPromotionZone: false, isRelegationZone: true },
+      { name: "Sirius Wolves", position: 12, points: 8, isPromotionZone: false, isRelegationZone: true }
     ];
 
     // Sample teams for Division 2
     const division2Teams = [
-      { name: "Mjällby AIF Lions", position: 1, played: 14, won: 9, drawn: 3, lost: 2, goalsFor: 31, goalsAgainst: 15, goalDifference: 16, points: 30, formSequence: "WWDLW", isPromotionZone: true, isRelegationZone: false },
-      { name: "Degerfors United", position: 2, played: 14, won: 8, drawn: 4, lost: 2, goalsFor: 27, goalsAgainst: 16, goalDifference: 11, points: 28, formSequence: "DWWWD", isPromotionZone: true, isRelegationZone: false },
-      { name: "GAIS Mavericks", position: 3, played: 14, won: 7, drawn: 5, lost: 2, goalsFor: 24, goalsAgainst: 14, goalDifference: 10, points: 26, formSequence: "DWWDD", isPromotionZone: true, isRelegationZone: false },
+      { name: "Mjällby AIF Lions", position: 1, points: 30, isPromotionZone: true, isRelegationZone: false },
+      { name: "Degerfors United", position: 2, points: 28, isPromotionZone: true, isRelegationZone: false },
+      { name: "GAIS Mavericks", position: 3, points: 26, isPromotionZone: true, isRelegationZone: false },
       // Additional teams would be added here for Division 2
-      { name: "Västerås SK", position: 10, played: 14, won: 3, drawn: 3, lost: 8, goalsFor: 13, goalsAgainst: 23, goalDifference: -10, points: 12, formSequence: "LLWDL", isPromotionZone: false, isRelegationZone: true }
+      { name: "Västerås SK", position: 10, points: 12, isPromotionZone: false, isRelegationZone: true }
     ];
 
     // Sample teams for Division 3
     const division3Teams = [
-      { name: "Örgryte IS", position: 1, played: 14, won: 10, drawn: 2, lost: 2, goalsFor: 32, goalsAgainst: 14, goalDifference: 18, points: 32, formSequence: "WWDWW", isPromotionZone: true, isRelegationZone: false },
-      { name: "Trelleborgs FF", position: 2, played: 14, won: 9, drawn: 2, lost: 3, goalsFor: 28, goalsAgainst: 15, goalDifference: 13, points: 29, formSequence: "WLWWW", isPromotionZone: true, isRelegationZone: false },
+      { name: "Örgryte IS", position: 1, points: 32, isPromotionZone: true, isRelegationZone: false },
+      { name: "Trelleborgs FF", position: 2, points: 29, isPromotionZone: true, isRelegationZone: false },
       // Additional teams would be added here for Division 3
-      { name: "Jönköpings Södra", position: 10, played: 14, won: 2, drawn: 5, lost: 7, goalsFor: 12, goalsAgainst: 24, goalDifference: -12, points: 11, formSequence: "DLDLL", isPromotionZone: false, isRelegationZone: true }
+      { name: "Jönköpings Södra", position: 10, points: 11, isPromotionZone: false, isRelegationZone: true }
     ];
 
     // Sample teams for Division 4
     const division4Teams = [
-      { name: "Varbergs BoIS", position: 1, played: 14, won: 11, drawn: 1, lost: 2, goalsFor: 35, goalsAgainst: 12, goalDifference: 23, points: 34, formSequence: "WWWLW", isPromotionZone: true, isRelegationZone: false },
-      { name: "Umeå FC", position: 2, played: 14, won: 9, drawn: 3, lost: 2, goalsFor: 29, goalsAgainst: 15, goalDifference: 14, points: 30, formSequence: "DWWWD", isPromotionZone: true, isRelegationZone: false },
+      { name: "Varbergs BoIS", position: 1, points: 34, isPromotionZone: true, isRelegationZone: false },
+      { name: "Umeå FC", position: 2, points: 30, isPromotionZone: true, isRelegationZone: false },
       // Additional teams would be added here for Division 4
-      { name: "Dalkurd FF", position: 10, played: 14, won: 3, drawn: 2, lost: 9, goalsFor: 13, goalsAgainst: 26, goalDifference: -13, points: 11, formSequence: "LLLDW", isPromotionZone: false, isRelegationZone: false }
+      { name: "Dalkurd FF", position: 10, points: 11, isPromotionZone: false, isRelegationZone: false }
     ];
 
     // Add all teams to the storage
