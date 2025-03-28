@@ -93,7 +93,12 @@ export default function LeagueTable({
             return (
               <tr
                 key={team.id}
-                className="hover:bg-[#E6E6E6] hover:bg-opacity-30 border-b border-[#E6E6E6]"
+                className="hover:bg-[#E6E6E6] hover:bg-opacity-30 border-b border-[#E6E6E6] cursor-pointer"
+                onClick={() => {
+                  if (team.entry) {
+                    window.open(`https://fantasy.premierleague.com/entry/${team.entry}/history`, '_blank');
+                  }
+                }}
               >
                 <td className="py-2 px-3 align-middle">
                   <div className="flex items-center">
