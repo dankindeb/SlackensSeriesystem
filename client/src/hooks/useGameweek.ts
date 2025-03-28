@@ -1,5 +1,6 @@
 
 import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 interface Event {
   id: number;
@@ -18,18 +19,14 @@ export function useGameweek() {
   return useQuery<number>({
     queryKey: ["gameweek"],
     queryFn: async () => {
-      const response = await fetch("https://fantasy.premierleague.com/api/bootstrap-static/", {
+      const response = await axios.get<BootstrapStatic>("https://fantasy.premierleague.com/api/bootstrap-static/", {
         headers: {
           'Accept': 'application/json',
           'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)'
         }
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to fetch gameweek data');
-      }
-
-      const data: BootstrapStatic = await response.json();
+      const data = response.data;
       
       // Find the current gameweek
       const currentEvent = data.events.find(event => event.is_current);
