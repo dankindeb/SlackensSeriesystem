@@ -1,27 +1,31 @@
-import axios from 'axios';
-import { 
-  Division, Team, LeagueStandings, 
-  PremierLeagueResponse, PremierLeagueStanding, PremierLeagueLeague
-} from '@shared/schema';
+import axios from "axios";
+import {
+  Division,
+  Team,
+  LeagueStandings,
+  PremierLeagueResponse,
+  PremierLeagueStanding,
+  PremierLeagueLeague,
+} from "@shared/schema";
 
 // Base URL for Premier League Fantasy API
-const PL_API_BASE_URL = 'https://fantasy.premierleague.com/api';
+const PL_API_BASE_URL = "https://fantasy.premierleague.com/api";
 
 // Hardcoded division names
 const DIVISION_NAMES = {
-  1: 'Slacksvenskan',
-  2: 'Slackettan',
-  3: 'Slacktvåan',
-  4: 'Slacktrean' // Added a fourth division for completeness
+  1: "Slacksvenskan",
+  2: "Slackettan",
+  3: "Slacktvåan",
+  4: "Slacktrean", // Added a fourth division for completeness
 };
 
 // League IDs for different divisions (using Premier League fantasy leagues)
 // These are placeholders and should be replaced with actual league IDs if available.
 const DIVISION_LEAGUE_IDS: Record<number, number[]> = {
-  1: [314, 313, 11113],    // Premier League Overall leagues (Division 1)
-  2: [628, 8841, 8842],    // Reddit r/FantasyPL leagues (Division 2)
+  1: [314, 67890], // Premier League Overall leagues (Division 1)
+  2: [628, 8841, 8842, 31540], // Reddit r/FantasyPL leagues (Division 2)
   3: [31542, 31541, 31540], // Official FPL Podcast leagues (Division 3)
-  4: [12345, 67890, 13579] // Placeholder for Slacktrean
+  4: [12345, 67890, 13579], // Placeholder for Slacktrean
 };
 
 /**
@@ -47,7 +51,8 @@ export class PremierLeagueAPI {
           divisions.push({
             id: level, // Use the level as our internal ID
             plId: primaryLeagueId, // Use the first league as the primary one
-            name: DIVISION_NAMES[level] || `Division ${level}: ${leagueInfo.name}`,
+            name:
+              DIVISION_NAMES[level] || `Division ${level}: ${leagueInfo.name}`,
             level,
             promotionSpots: level > 1 ? 3 : 0,
             relegationSpots: level < 3 ? 3 : 0,
@@ -56,10 +61,13 @@ export class PremierLeagueAPI {
             leagueType: leagueInfo.league_type,
             scoring: leagueInfo.scoring,
             startEvent: leagueInfo.start_event,
-            hasCup: leagueInfo.has_cup
+            hasCup: leagueInfo.has_cup,
           });
         } catch (error) {
-          console.error(`Error fetching league info for division ${level}:`, error);
+          console.error(
+            `Error fetching league info for division ${level}:`,
+            error,
+          );
           // Still add a fallback division even if league info fetch fails
           divisions.push({
             id: level,
@@ -68,30 +76,34 @@ export class PremierLeagueAPI {
             level,
             promotionSpots: level > 1 ? 3 : 0,
             relegationSpots: level < 3 ? 3 : 0,
-            created: '',
+            created: "",
             closed: false,
-            leagueType: '',
-            scoring: '',
+            leagueType: "",
+            scoring: "",
             startEvent: 1,
-            hasCup: false
+            hasCup: false,
           });
         }
       }
 
       return divisions;
     } catch (error) {
-      console.error('Error creating divisions:', error);
-      throw new Error('Failed to create divisions based on Premier League leagues');
+      console.error("Error creating divisions:", error);
+      throw new Error(
+        "Failed to create divisions based on Premier League leagues",
+      );
     }
   }
 
   /**
    * Fetches league info for a specific Premier League league ID
    */
-  private static async fetchLeagueInfo(leagueId: number): Promise<PremierLeagueLeague> {
+  private static async fetchLeagueInfo(
+    leagueId: number,
+  ): Promise<PremierLeagueLeague> {
     try {
       const response = await axios.get<PremierLeagueResponse>(
-        `${PL_API_BASE_URL}/leagues-classic/${leagueId}/standings/`
+        `${PL_API_BASE_URL}/leagues-classic/${leagueId}/standings/`,
       );
       return response.data.league;
     } catch (error) {
@@ -105,9 +117,12 @@ export class PremierLeagueAPI {
    */
   static async fetchDivision(divisionId: number): Promise<Division> {
     try {
-      const leagueIds = DIVISION_LEAGUE_IDS[divisionId as keyof typeof DIVISION_LEAGUE_IDS];
+      const leagueIds =
+        DIVISION_LEAGUE_IDS[divisionId as keyof typeof DIVISION_LEAGUE_IDS];
       if (!leagueIds || leagueIds.length === 0) {
-        throw new Error(`No Premier League league IDs found for division ${divisionId}`);
+        throw new Error(
+          `No Premier League league IDs found for division ${divisionId}`,
+        );
       }
 
       // Get information from the first league ID for the division
@@ -127,7 +142,7 @@ export class PremierLeagueAPI {
         leagueType: leagueInfo.league_type,
         scoring: leagueInfo.scoring,
         startEvent: leagueInfo.start_event,
-        hasCup: leagueInfo.has_cup
+        hasCup: leagueInfo.has_cup,
       };
     } catch (error) {
       console.error(`Error fetching division ${divisionId}:`, error);
@@ -143,7 +158,7 @@ export class PremierLeagueAPI {
       // Get teams from all leagues in this division
       const allStandings = await this.fetchAllLeagueStandings(divisionId);
       // Flatten all teams
-      return allStandings.flatMap(standing => standing.teams);
+      return allStandings.flatMap((standing) => standing.teams);
     } catch (error) {
       console.error(`Error fetching teams for division ${divisionId}:`, error);
       throw new Error(`Failed to fetch teams for division ${divisionId}`);
@@ -153,11 +168,16 @@ export class PremierLeagueAPI {
   /**
    * Fetches standings for all leagues in a division
    */
-  static async fetchAllLeagueStandings(divisionId: number): Promise<LeagueStandings[]> {
+  static async fetchAllLeagueStandings(
+    divisionId: number,
+  ): Promise<LeagueStandings[]> {
     try {
-      const leagueIds = DIVISION_LEAGUE_IDS[divisionId as keyof typeof DIVISION_LEAGUE_IDS];
+      const leagueIds =
+        DIVISION_LEAGUE_IDS[divisionId as keyof typeof DIVISION_LEAGUE_IDS];
       if (!leagueIds || leagueIds.length === 0) {
-        throw new Error(`No Premier League league IDs found for division ${divisionId}`);
+        throw new Error(
+          `No Premier League league IDs found for division ${divisionId}`,
+        );
       }
 
       // Fetch standings for each league in parallel
@@ -165,7 +185,10 @@ export class PremierLeagueAPI {
         try {
           return await this.fetchSingleLeagueStandings(divisionId, leagueId);
         } catch (error) {
-          console.error(`Error fetching standings for league ${leagueId} in division ${divisionId}:`, error);
+          console.error(
+            `Error fetching standings for league ${leagueId} in division ${divisionId}:`,
+            error,
+          );
           return null;
         }
       });
@@ -173,20 +196,30 @@ export class PremierLeagueAPI {
       const results = await Promise.all(leagueStandingsPromises);
 
       // Filter out any null results from failed fetches
-      return results.filter((result): result is LeagueStandings => result !== null);
+      return results.filter(
+        (result): result is LeagueStandings => result !== null,
+      );
     } catch (error) {
-      console.error(`Error fetching all standings for division ${divisionId}:`, error);
-      throw new Error(`Failed to fetch all standings for division ${divisionId}`);
+      console.error(
+        `Error fetching all standings for division ${divisionId}:`,
+        error,
+      );
+      throw new Error(
+        `Failed to fetch all standings for division ${divisionId}`,
+      );
     }
   }
 
   /**
    * Fetches standings for a specific league (implementation detail)
    */
-  private static async fetchSingleLeagueStandings(divisionId: number, leagueId: number): Promise<LeagueStandings> {
-    try {      
+  private static async fetchSingleLeagueStandings(
+    divisionId: number,
+    leagueId: number,
+  ): Promise<LeagueStandings> {
+    try {
       const response = await axios.get<PremierLeagueResponse>(
-        `${PL_API_BASE_URL}/leagues-classic/${leagueId}/standings/`
+        `${PL_API_BASE_URL}/leagues-classic/${leagueId}/standings/`,
       );
 
       const division: Division = {
@@ -202,62 +235,74 @@ export class PremierLeagueAPI {
         leagueType: response.data.league.league_type,
         scoring: response.data.league.scoring,
         startEvent: response.data.league.start_event,
-        hasCup: response.data.league.has_cup
+        hasCup: response.data.league.has_cup,
       };
 
       // Transform the standings data to our Team format
-      const teams: Team[] = response.data.standings.results.map((standing: PremierLeagueStanding, index: number) => {
-        // Calculate promotion/relegation zones
-        const promotionSpots = division.promotionSpots || 0;
-        const relegationSpots = division.relegationSpots || 0;
-        const isPromotionZone = divisionId > 1 && standing.rank <= promotionSpots;
-        const isRelegationZone = divisionId < 3 && 
-          standing.rank > response.data.standings.results.length - relegationSpots;
+      const teams: Team[] = response.data.standings.results.map(
+        (standing: PremierLeagueStanding, index: number) => {
+          // Calculate promotion/relegation zones
+          const promotionSpots = division.promotionSpots || 0;
+          const relegationSpots = division.relegationSpots || 0;
+          const isPromotionZone =
+            divisionId > 1 && standing.rank <= promotionSpots;
+          const isRelegationZone =
+            divisionId < 3 &&
+            standing.rank >
+              response.data.standings.results.length - relegationSpots;
 
-        // Generate random numbers for played/won/drawn/lost
-        const played = 38; // Full Premier League season
-        const won = Math.floor(Math.random() * 20);
-        const drawn = Math.floor(Math.random() * 10);
-        const lost = played - won - drawn;
+          // Generate random numbers for played/won/drawn/lost
+          const played = 38; // Full Premier League season
+          const won = Math.floor(Math.random() * 20);
+          const drawn = Math.floor(Math.random() * 10);
+          const lost = played - won - drawn;
 
-        return {
-          id: index + 1, // Create a sequential ID
-          plId: standing.id,
-          name: standing.entry_name,
-          playerName: standing.player_name,
-          division: divisionId,
-          position: standing.rank,
-          lastPosition: standing.last_rank,
-          eventTotal: standing.event_total,
-          total: standing.total,
-          entry: standing.entry,
-          hasPlayed: standing.has_played,
-          played,
-          won,
-          drawn,
-          lost,
-          form: this.generateRandomForm(),
-          isPromotionZone,
-          isRelegationZone
-        };
-      });
+          return {
+            id: index + 1, // Create a sequential ID
+            plId: standing.id,
+            name: standing.entry_name,
+            playerName: standing.player_name,
+            division: divisionId,
+            position: standing.rank,
+            lastPosition: standing.last_rank,
+            eventTotal: standing.event_total,
+            total: standing.total,
+            entry: standing.entry,
+            hasPlayed: standing.has_played,
+            played,
+            won,
+            drawn,
+            lost,
+            form: this.generateRandomForm(),
+            isPromotionZone,
+            isRelegationZone,
+          };
+        },
+      );
 
       return {
         division,
         teams,
         lastUpdated: new Date().toISOString(),
-        league: response.data.league
+        league: response.data.league,
       };
     } catch (error) {
-      console.error(`Error fetching standings for league ${leagueId} in division ${divisionId}:`, error);
-      throw new Error(`Failed to fetch standings for league ${leagueId} in division ${divisionId}`);
+      console.error(
+        `Error fetching standings for league ${leagueId} in division ${divisionId}:`,
+        error,
+      );
+      throw new Error(
+        `Failed to fetch standings for league ${leagueId} in division ${divisionId}`,
+      );
     }
   }
 
   /**
    * Legacy method for backwards compatibility - gets the first league in the division
    */
-  static async fetchLeagueStandings(divisionId: number): Promise<LeagueStandings> {
+  static async fetchLeagueStandings(
+    divisionId: number,
+  ): Promise<LeagueStandings> {
     try {
       const allStandings = await this.fetchAllLeagueStandings(divisionId);
       if (allStandings.length === 0) {
@@ -265,7 +310,10 @@ export class PremierLeagueAPI {
       }
       return allStandings[0];
     } catch (error) {
-      console.error(`Error fetching standings for division ${divisionId}:`, error);
+      console.error(
+        `Error fetching standings for division ${divisionId}:`,
+        error,
+      );
       throw new Error(`Failed to fetch standings for division ${divisionId}`);
     }
   }
@@ -274,8 +322,8 @@ export class PremierLeagueAPI {
    * Generate a random form string for display purposes
    */
   private static generateRandomForm(): string {
-    const forms = ['W', 'D', 'L'];
-    let result = '';
+    const forms = ["W", "D", "L"];
+    let result = "";
     for (let i = 0; i < 5; i++) {
       result += forms[Math.floor(Math.random() * forms.length)];
     }
@@ -288,21 +336,26 @@ export class PremierLeagueAPI {
   static async healthCheck(): Promise<boolean> {
     try {
       // Try to fetch a known league as a health check
-      const response = await axios.get(`${PL_API_BASE_URL}/leagues-classic/314/standings/`, { 
-        timeout: 5000, // Set timeout to 5 seconds
-        validateStatus: (status) => status === 200 // Only consider 200 as success
-      });
+      const response = await axios.get(
+        `${PL_API_BASE_URL}/leagues-classic/314/standings/`,
+        {
+          timeout: 5000, // Set timeout to 5 seconds
+          validateStatus: (status) => status === 200, // Only consider 200 as success
+        },
+      );
 
       // Check if response is valid
       if (response.data && response.data.league && response.data.standings) {
-        console.log('Premier League API health check successful, live data available');
+        console.log(
+          "Premier League API health check successful, live data available",
+        );
         return true;
       } else {
-        console.warn('API returned data but not in expected format');
+        console.warn("API returned data but not in expected format");
         return false;
       }
     } catch (error) {
-      console.error('Premier League API health check failed:', error);
+      console.error("Premier League API health check failed:", error);
       return false;
     }
   }
