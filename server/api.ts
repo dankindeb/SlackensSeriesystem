@@ -192,7 +192,8 @@ export class PremierLeagueAPI {
       const division: Division = {
         id: divisionId,
         plId: leagueId,
-        name: DIVISION_NAMES[divisionId] || `Division ${divisionId}: ${response.data.league.name}`,
+        name: DIVISION_NAMES[divisionId] || `Division ${divisionId}`,
+        leagueName: response.data.league.name,
         level: divisionId,
         promotionSpots: divisionId > 1 ? 3 : 0,
         relegationSpots: divisionId < 3 ? 3 : 0,
