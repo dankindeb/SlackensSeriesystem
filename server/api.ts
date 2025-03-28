@@ -245,7 +245,8 @@ export class PremierLeagueAPI {
       return {
         division,
         teams,
-        lastUpdated: new Date().toISOString()
+        lastUpdated: new Date().toISOString(),
+        league: response.data.league
       };
     } catch (error) {
       console.error(`Error fetching standings for league ${leagueId} in division ${divisionId}:`, error);

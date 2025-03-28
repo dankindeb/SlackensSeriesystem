@@ -96,4 +96,5 @@ export interface LeagueStandings {
   division: Division;
   teams: Team[];
   lastUpdated: string;
+  league?: PremierLeagueLeague;
 }
