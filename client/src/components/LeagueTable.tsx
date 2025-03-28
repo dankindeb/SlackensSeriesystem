@@ -7,16 +7,28 @@ interface LeagueTableProps {
   isLoading: boolean;
 }
 
-export default function LeagueTable({ leagueData, isLoading }: LeagueTableProps) {
+export default function LeagueTable({
+  leagueData,
+  isLoading,
+}: LeagueTableProps) {
   const teams = leagueData?.teams || [];
 
   // Parse form string (e.g., "WDLWW" into array of FormIndicator objects)
-  const parseFormSequence = (currentPos: number, lastPos: number | null): FormIndicator[] => {
+  const parseFormSequence = (
+    currentPos: number,
+    lastPos: number | null,
+  ): FormIndicator[] => {
     if (lastPos === null) return [];
 
     // Win if moved up, Loss if moved down, Draw if stayed same
-    const result = currentPos < lastPos ? 'W' : currentPos > lastPos ? 'L' : 'D';
-    const color = result === 'W' ? 'bg-green-500' : result === 'L' ? 'bg-red-500' : 'bg-yellow-500';
+    const result =
+      currentPos < lastPos ? "W" : currentPos > lastPos ? "L" : "D";
+    const color =
+      result === "W"
+        ? "bg-green-500"
+        : result === "L"
+          ? "bg-red-500"
+          : "bg-yellow-500";
 
     return [{ result, color }];
   };
@@ -56,40 +68,42 @@ export default function LeagueTable({ leagueData, isLoading }: LeagueTableProps)
 
   return (
     <div className="mb-8 overflow-x-auto">
-      <div className="flex mb-4">
-        <div className="flex items-center mr-6">
-          <div className="w-4 h-4 bg-[#a3e635] mr-2"></div>
-          <span className="text-sm">Uppflyttning</span>
-        </div>
-        <div className="flex items-center">
-          <div className="w-4 h-4 bg-[#f87171] mr-2"></div>
-          <span className="text-sm">Nedflyttning</span>
-        </div>
-      </div>
       <table className="min-w-full bg-white border border-[#E6E6E6] text-sm">
         <thead>
           <tr className="bg-[#E6E6E6] text-[#333333] text-left">
             <th className="py-2 px-3 font-medium border-b w-12">#</th>
             <th className="py-2 px-3 font-medium border-b">Lag</th>
-            <th className="py-2 px-3 font-medium border-b hidden md:table-cell">Manager</th>
-            <th className="py-2 px-3 font-medium border-b text-center w-12 hidden md:table-cell">GW</th>
-            <th className="py-2 px-3 font-medium border-b text-center w-12 font-semibold">P</th>
+            <th className="py-2 px-3 font-medium border-b hidden md:table-cell">
+              Manager
+            </th>
+            <th className="py-2 px-3 font-medium border-b text-center w-12 hidden md:table-cell">
+              GW
+            </th>
+            <th className="py-2 px-3 font-medium border-b text-center w-12 font-semibold">
+              P
+            </th>
           </tr>
         </thead>
         <tbody>
           {teams.map((team) => {
-            const formIndicators = parseFormSequence(team.position, team.lastPosition);
+            const formIndicators = parseFormSequence(
+              team.position,
+              team.lastPosition,
+            );
             return (
-              <tr key={team.id} className="hover:bg-[#E6E6E6] hover:bg-opacity-30 border-b border-[#E6E6E6]">
+              <tr
+                key={team.id}
+                className="hover:bg-[#E6E6E6] hover:bg-opacity-30 border-b border-[#E6E6E6]"
+              >
                 <td className="py-2 px-3 align-middle">
                   <div className="flex items-center">
-                    <span 
+                    <span
                       className={`${
-                        team.isPromotionZone 
-                          ? 'bg-[#a3e635]' 
-                          : team.isRelegationZone 
-                            ? 'bg-[#f87171]' 
-                            : ''
+                        team.isPromotionZone
+                          ? "bg-[#a3e635]"
+                          : team.isRelegationZone
+                            ? "bg-[#f87171]"
+                            : ""
                       } w-1 h-6 mr-2`}
                     ></span>
                     <span>{team.position}</span>
@@ -98,10 +112,18 @@ export default function LeagueTable({ leagueData, isLoading }: LeagueTableProps)
                     </span>
                   </div>
                 </td>
-                <td className="py-3 px-4 font-medium align-middle">{team.name}</td>
-                <td className="py-3 px-4 align-middle hidden md:table-cell">{team.playerName}</td>
-                <td className="py-3 px-4 text-center align-middle hidden md:table-cell">{team.eventTotal || '-'}</td>
-                <td className="py-3 px-4 text-center align-middle font-semibold">{team.total}</td>
+                <td className="py-3 px-4 font-medium align-middle">
+                  {team.name}
+                </td>
+                <td className="py-3 px-4 align-middle hidden md:table-cell">
+                  {team.playerName}
+                </td>
+                <td className="py-3 px-4 text-center align-middle hidden md:table-cell">
+                  {team.eventTotal || "-"}
+                </td>
+                <td className="py-3 px-4 text-center align-middle font-semibold">
+                  {team.total}
+                </td>
               </tr>
             );
           })}
