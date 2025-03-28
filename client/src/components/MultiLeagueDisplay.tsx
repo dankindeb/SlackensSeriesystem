@@ -34,7 +34,7 @@ export default function MultiLeagueDisplay({
   }
 
   return (
-    <div className="space-y-8 overflow-auto">
+    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 overflow-auto">
       {leaguesList.map((league) => (
         <div key={league.division.plId} className="bg-white rounded-lg shadow">
           <div className="p-4">

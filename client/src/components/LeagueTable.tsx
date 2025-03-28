@@ -66,14 +66,14 @@ export default function LeagueTable({ leagueData, isLoading }: LeagueTableProps)
           <span className="text-sm">Nedflyttning</span>
         </div>
       </div>
-      <table className="min-w-full bg-white border border-[#E6E6E6]">
+      <table className="min-w-full bg-white border border-[#E6E6E6] text-sm">
         <thead>
           <tr className="bg-[#E6E6E6] text-[#333333] text-left">
-            <th className="py-3 px-4 font-medium text-sm border-b w-14">#</th>
-            <th className="py-3 px-4 font-medium text-sm border-b">Lag</th>
-            <th className="py-3 px-4 font-medium text-sm border-b hidden md:table-cell">Manager</th>
-            <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 hidden md:table-cell">GW</th>
-            <th className="py-3 px-4 font-medium text-sm border-b text-center w-14 font-semibold">P</th>
+            <th className="py-2 px-3 font-medium border-b w-12">#</th>
+            <th className="py-2 px-3 font-medium border-b">Lag</th>
+            <th className="py-2 px-3 font-medium border-b hidden lg:table-cell">Manager</th>
+            <th className="py-2 px-3 font-medium border-b text-center w-12 hidden lg:table-cell">GW</th>
+            <th className="py-2 px-3 font-medium border-b text-center w-12 font-semibold">P</th>
           </tr>
         </thead>
         <tbody>
@@ -81,7 +81,7 @@ export default function LeagueTable({ leagueData, isLoading }: LeagueTableProps)
             const formIndicators = parseFormSequence(team.position, team.lastPosition);
             return (
               <tr key={team.id} className="hover:bg-[#E6E6E6] hover:bg-opacity-30 border-b border-[#E6E6E6]">
-                <td className="py-3 px-4 align-middle">
+                <td className="py-2 px-3 align-middle">
                   <div className="flex items-center">
                     <span 
                       className={`${
