@@ -35,7 +35,7 @@ export default function LeagueTable({
 
   // Helper to render position change
   const renderPositionChange = (current: number, previous: number | null) => {
-    if (previous === null || current === previous) {
+    if (previous == 0 || previous === null || current === previous) {
       return <Minus className="h-3 w-3 text-gray-400" />;
     }
 
