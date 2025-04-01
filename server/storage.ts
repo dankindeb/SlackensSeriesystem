@@ -1,29 +1,29 @@
-import { 
-  teams, 
-  divisions, 
-  type Team, 
-  type Division, 
-  type InsertTeam, 
+import {
+  teams,
+  divisions,
+  type Team,
+  type Division,
+  type InsertTeam,
   type InsertDivision,
-  type LeagueStandings
+  type LeagueStandings,
 } from "@shared/schema";
 import { PremierLeagueAPI } from "./api";
 
 export interface IStorage {
   // Team operations
   getTeamsByDivision(divisionId: number): Promise<Team[]>;
-  
+
   // Division operations
   getAllDivisions(): Promise<Division[]>;
   getDivisionById(id: number): Promise<Division | undefined>;
-  
+
   // League standings operations
   getLeagueStandings(divisionId: number): Promise<LeagueStandings>;
   getAllLeagueStandings(divisionId: number): Promise<LeagueStandings[]>;
 
   // Initialize data
   initializeData(): Promise<void>;
-  
+
   // Check if API is available
   isAPIAvailable(): Promise<boolean>;
 }
@@ -42,22 +42,23 @@ export class MemStorage implements IStorage {
     this.teamsCurrentId = 1;
     this.divisionsCurrentId = 1;
   }
-  
+
   async isAPIAvailable(): Promise<boolean> {
     return false; // This is a memory implementation, so API is not available
   }
 
   async getTeamsByDivision(divisionId: number): Promise<Team[]> {
     const divisionTeams = Array.from(this.teams.values())
-      .filter(team => team.division === divisionId)
+      .filter((team) => team.division === divisionId)
       .sort((a, b) => a.position - b.position);
-    
+
     return divisionTeams;
   }
 
   async getAllDivisions(): Promise<Division[]> {
-    return Array.from(this.divisions.values())
-      .sort((a, b) => a.level - b.level);
+    return Array.from(this.divisions.values()).sort(
+      (a, b) => a.level - b.level,
+    );
   }
 
   async getDivisionById(id: number): Promise<Division | undefined> {
@@ -71,14 +72,14 @@ export class MemStorage implements IStorage {
     }
 
     const teams = await this.getTeamsByDivision(divisionId);
-    
+
     return {
       division,
       teams,
-      lastUpdated: this.lastUpdated
+      lastUpdated: this.lastUpdated,
     };
   }
-  
+
   async getAllLeagueStandings(divisionId: number): Promise<LeagueStandings[]> {
     // For the memory storage, we'll just return a single league per division
     // In a real implementation, we might have multiple leagues per division
@@ -89,11 +90,11 @@ export class MemStorage implements IStorage {
   private addTeam(teamData: InsertTeam): Team {
     const id = this.teamsCurrentId++;
     // Ensure isPromotionZone and isRelegationZone are boolean values
-    const team: Team = { 
-      ...teamData, 
+    const team: Team = {
+      ...teamData,
       id,
       isPromotionZone: teamData.isPromotionZone === true,
-      isRelegationZone: teamData.isRelegationZone === true 
+      isRelegationZone: teamData.isRelegationZone === true,
     };
     this.teams.set(id, team);
     return team;
@@ -111,70 +112,202 @@ export class MemStorage implements IStorage {
     const division1 = this.addDivision({
       name: "Slacksvenskan",
       level: 1,
-      promotionSpots: 3,
-      relegationSpots: 3
+      promotionSpots: 0,
+      relegationSpots: 4,
     });
 
     const division2 = this.addDivision({
       name: "Slackettan",
       level: 2,
-      promotionSpots: 3,
-      relegationSpots: 3
+      promotionSpots: 2,
+      relegationSpots: 4,
     });
 
     const division3 = this.addDivision({
       name: "Slacktvåan",
       level: 3,
-      promotionSpots: 3,
-      relegationSpots: 3
+      promotionSpots: 2,
+      relegationSpots: 4,
     });
 
     const division4 = this.addDivision({
       name: "Slacktrean",
       level: 4,
-      promotionSpots: 3,
-      relegationSpots: 0
+      promotionSpots: 2,
+      relegationSpots: 0,
     });
 
     // Sample teams for Division 1
     const division1Teams = [
-      { name: "IFK Göteborg Fans", position: 1, points: 33, isPromotionZone: true, isRelegationZone: false },
-      { name: "Malmö FF United", position: 2, points: 29, isPromotionZone: true, isRelegationZone: false },
-      { name: "AIK Stars", position: 3, points: 27, isPromotionZone: true, isRelegationZone: false },
-      { name: "Djurgården Tigers", position: 4, points: 25, isPromotionZone: false, isRelegationZone: false },
-      { name: "Hammarby Fighters", position: 5, points: 23, isPromotionZone: false, isRelegationZone: false },
-      { name: "Elfsborg Eagles", position: 6, points: 21, isPromotionZone: false, isRelegationZone: false },
-      { name: "Norrköping Knights", position: 7, points: 19, isPromotionZone: false, isRelegationZone: false },
-      { name: "Helsingborg Heroes", position: 8, points: 17, isPromotionZone: false, isRelegationZone: false },
-      { name: "Häcken Hunters", position: 9, points: 16, isPromotionZone: false, isRelegationZone: false },
-      { name: "Kalmar FF Lions", position: 10, points: 13, isPromotionZone: false, isRelegationZone: true },
-      { name: "Örebro Owls", position: 11, points: 12, isPromotionZone: false, isRelegationZone: true },
-      { name: "Sirius Wolves", position: 12, points: 8, isPromotionZone: false, isRelegationZone: true }
+      {
+        name: "IFK Göteborg Fans",
+        position: 1,
+        points: 33,
+        isPromotionZone: true,
+        isRelegationZone: false,
+      },
+      {
+        name: "Malmö FF United",
+        position: 2,
+        points: 29,
+        isPromotionZone: true,
+        isRelegationZone: false,
+      },
+      {
+        name: "AIK Stars",
+        position: 3,
+        points: 27,
+        isPromotionZone: true,
+        isRelegationZone: false,
+      },
+      {
+        name: "Djurgården Tigers",
+        position: 4,
+        points: 25,
+        isPromotionZone: false,
+        isRelegationZone: false,
+      },
+      {
+        name: "Hammarby Fighters",
+        position: 5,
+        points: 23,
+        isPromotionZone: false,
+        isRelegationZone: false,
+      },
+      {
+        name: "Elfsborg Eagles",
+        position: 6,
+        points: 21,
+        isPromotionZone: false,
+        isRelegationZone: false,
+      },
+      {
+        name: "Norrköping Knights",
+        position: 7,
+        points: 19,
+        isPromotionZone: false,
+        isRelegationZone: false,
+      },
+      {
+        name: "Helsingborg Heroes",
+        position: 8,
+        points: 17,
+        isPromotionZone: false,
+        isRelegationZone: false,
+      },
+      {
+        name: "Häcken Hunters",
+        position: 9,
+        points: 16,
+        isPromotionZone: false,
+        isRelegationZone: false,
+      },
+      {
+        name: "Kalmar FF Lions",
+        position: 10,
+        points: 13,
+        isPromotionZone: false,
+        isRelegationZone: true,
+      },
+      {
+        name: "Örebro Owls",
+        position: 11,
+        points: 12,
+        isPromotionZone: false,
+        isRelegationZone: true,
+      },
+      {
+        name: "Sirius Wolves",
+        position: 12,
+        points: 8,
+        isPromotionZone: false,
+        isRelegationZone: true,
+      },
     ];
 
     // Sample teams for Division 2
     const division2Teams = [
-      { name: "Mjällby AIF Lions", position: 1, points: 30, isPromotionZone: true, isRelegationZone: false },
-      { name: "Degerfors United", position: 2, points: 28, isPromotionZone: true, isRelegationZone: false },
-      { name: "GAIS Mavericks", position: 3, points: 26, isPromotionZone: true, isRelegationZone: false },
+      {
+        name: "Mjällby AIF Lions",
+        position: 1,
+        points: 30,
+        isPromotionZone: true,
+        isRelegationZone: false,
+      },
+      {
+        name: "Degerfors United",
+        position: 2,
+        points: 28,
+        isPromotionZone: true,
+        isRelegationZone: false,
+      },
+      {
+        name: "GAIS Mavericks",
+        position: 3,
+        points: 26,
+        isPromotionZone: true,
+        isRelegationZone: false,
+      },
       // Additional teams would be added here for Division 2
-      { name: "Västerås SK", position: 10, points: 12, isPromotionZone: false, isRelegationZone: true }
+      {
+        name: "Västerås SK",
+        position: 10,
+        points: 12,
+        isPromotionZone: false,
+        isRelegationZone: true,
+      },
     ];
 
     // Sample teams for Division 3
     const division3Teams = [
-      { name: "Örgryte IS", position: 1, points: 32, isPromotionZone: true, isRelegationZone: false },
-      { name: "Trelleborgs FF", position: 2, points: 29, isPromotionZone: true, isRelegationZone: false },
+      {
+        name: "Örgryte IS",
+        position: 1,
+        points: 32,
+        isPromotionZone: true,
+        isRelegationZone: false,
+      },
+      {
+        name: "Trelleborgs FF",
+        position: 2,
+        points: 29,
+        isPromotionZone: true,
+        isRelegationZone: false,
+      },
       // Additional teams would be added here for Division 3
-      { name: "Jönköpings Södra", position: 10, points: 11, isPromotionZone: false, isRelegationZone: true }
+      {
+        name: "Jönköpings Södra",
+        position: 10,
+        points: 11,
+        isPromotionZone: false,
+        isRelegationZone: true,
+      },
     ];
 
     // Sample teams for Division 4
     const division4Teams = [
-      { name: "Varbergs BoIS", position: 1, points: 34, isPromotionZone: true, isRelegationZone: false },
-      { name: "Umeå FC", position: 2, points: 30, isPromotionZone: true, isRelegationZone: false },
+      {
+        name: "Varbergs BoIS",
+        position: 1,
+        points: 34,
+        isPromotionZone: true,
+        isRelegationZone: false,
+      },
+      {
+        name: "Umeå FC",
+        position: 2,
+        points: 30,
+        isPromotionZone: true,
+        isRelegationZone: false,
+      },
       // Additional teams would be added here for Division 4
-      { name: "Dalkurd FF", position: 10, points: 11, isPromotionZone: false, isRelegationZone: false }
+      {
+        name: "Dalkurd FF",
+        position: 10,
+        points: 11,
+        isPromotionZone: false,
+        isRelegationZone: false,
+      },
     ];
 
     // Add all teams to the storage
@@ -195,12 +328,12 @@ export class MemStorage implements IStorage {
     }
 
     // Set last updated time
-    this.lastUpdated = new Date().toLocaleString('sv-SE', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit'
+    this.lastUpdated = new Date().toLocaleString("sv-SE", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   }
 }
@@ -216,7 +349,7 @@ export class APIStorage implements IStorage {
     this.cache = {
       divisions: new Map(),
       teams: new Map(),
-      lastUpdated: new Date().toISOString()
+      lastUpdated: new Date().toISOString(),
     };
   }
 
@@ -227,16 +360,16 @@ export class APIStorage implements IStorage {
   async getAllDivisions(): Promise<Division[]> {
     try {
       const divisions = await PremierLeagueAPI.fetchDivisions();
-      
+
       // Update cache
       for (const division of divisions) {
         this.cache.divisions.set(division.id, division);
       }
-      
+
       return divisions;
     } catch (error) {
-      console.error('Error fetching divisions from Premier League API:', error);
-      throw new Error('Failed to fetch divisions');
+      console.error("Error fetching divisions from Premier League API:", error);
+      throw new Error("Failed to fetch divisions");
     }
   }
 
@@ -245,16 +378,19 @@ export class APIStorage implements IStorage {
     if (this.cache.divisions.has(id)) {
       return this.cache.divisions.get(id);
     }
-    
+
     try {
       const division = await PremierLeagueAPI.fetchDivision(id);
-      
+
       // Update cache
       this.cache.divisions.set(division.id, division);
-      
+
       return division;
     } catch (error) {
-      console.error(`Error fetching division ${id} from Premier League API:`, error);
+      console.error(
+        `Error fetching division ${id} from Premier League API:`,
+        error,
+      );
       throw new Error(`Failed to fetch division ${id}`);
     }
   }
@@ -264,16 +400,19 @@ export class APIStorage implements IStorage {
     if (this.cache.teams.has(divisionId)) {
       return this.cache.teams.get(divisionId) || [];
     }
-    
+
     try {
       const teams = await PremierLeagueAPI.fetchTeamsByDivision(divisionId);
-      
+
       // Update cache
       this.cache.teams.set(divisionId, teams);
-      
+
       return teams;
     } catch (error) {
-      console.error(`Error fetching teams for division ${divisionId} from Premier League API:`, error);
+      console.error(
+        `Error fetching teams for division ${divisionId} from Premier League API:`,
+        error,
+      );
       throw new Error(`Failed to fetch teams for division ${divisionId}`);
     }
   }
@@ -281,40 +420,52 @@ export class APIStorage implements IStorage {
   async getLeagueStandings(divisionId: number): Promise<LeagueStandings> {
     try {
       const standings = await PremierLeagueAPI.fetchLeagueStandings(divisionId);
-      
+
       // Update caches
       this.cache.divisions.set(standings.division.id, standings.division);
       this.cache.teams.set(divisionId, standings.teams);
       this.cache.lastUpdated = standings.lastUpdated;
-      
+
       return standings;
     } catch (error) {
-      console.error(`Error fetching standings for division ${divisionId} from Premier League API:`, error);
+      console.error(
+        `Error fetching standings for division ${divisionId} from Premier League API:`,
+        error,
+      );
       throw new Error(`Failed to fetch standings for division ${divisionId}`);
     }
   }
-  
+
   async getAllLeagueStandings(divisionId: number): Promise<LeagueStandings[]> {
     try {
-      const allStandings = await PremierLeagueAPI.fetchAllLeagueStandings(divisionId);
-      
+      const allStandings =
+        await PremierLeagueAPI.fetchAllLeagueStandings(divisionId);
+
       // Update cache with first league info (for backward compatibility)
       if (allStandings.length > 0) {
         const firstStandings = allStandings[0];
-        this.cache.divisions.set(firstStandings.division.id, firstStandings.division);
-        
+        this.cache.divisions.set(
+          firstStandings.division.id,
+          firstStandings.division,
+        );
+
         // Combine all teams from all leagues for this division
-        const allTeams = allStandings.flatMap(standings => standings.teams);
+        const allTeams = allStandings.flatMap((standings) => standings.teams);
         this.cache.teams.set(divisionId, allTeams);
-        
+
         // Use the last updated time from the most recent league
         this.cache.lastUpdated = allStandings[0].lastUpdated;
       }
-      
+
       return allStandings;
     } catch (error) {
-      console.error(`Error fetching all standings for division ${divisionId} from Premier League API:`, error);
-      throw new Error(`Failed to fetch all standings for division ${divisionId}`);
+      console.error(
+        `Error fetching all standings for division ${divisionId} from Premier League API:`,
+        error,
+      );
+      throw new Error(
+        `Failed to fetch all standings for division ${divisionId}`,
+      );
     }
   }
 
