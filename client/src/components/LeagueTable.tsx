@@ -96,7 +96,10 @@ export default function LeagueTable({
                 className="hover:bg-[#E6E6E6] hover:bg-opacity-30 border-b border-[#E6E6E6] cursor-pointer"
                 onClick={() => {
                   if (team.entry) {
-                    window.open(`https://fantasy.premierleague.com/entry/${team.entry}/history`, '_blank');
+                    window.open(
+                      `https://fantasy.allsvenskan.se/entry/${team.entry}/history`,
+                      "_blank",
+                    );
                   }
                 }}
               >

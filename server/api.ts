@@ -9,7 +9,7 @@ import {
 } from "@shared/schema";
 
 // Base URL for Premier League Fantasy API
-const PL_API_BASE_URL = "https://fantasy.premierleague.com/api";
+const PL_API_BASE_URL = "https://fantasy.allsvenskan.se/api";
 
 // Hardcoded division names
 const DIVISION_NAMES = {
@@ -22,10 +22,10 @@ const DIVISION_NAMES = {
 // League IDs for different divisions (using Premier League fantasy leagues)
 // These are placeholders and should be replaced with actual league IDs if available.
 const DIVISION_LEAGUE_IDS: Record<number, number[]> = {
-  1: [314, 67890], // Premier League Overall leagues (Division 1)
-  2: [628, 8841, 8842, 31540], // Reddit r/FantasyPL leagues (Division 2)
-  3: [31542, 31541, 31540], // Official FPL Podcast leagues (Division 3)
-  4: [12345, 67890, 13579], // Placeholder for Slacktrean
+  1: [3201], // Premier League Overall leagues (Division 1)
+  2: [3370, 2805], // Reddit r/FantasyPL leagues (Division 2)
+  3: [3974, 717, 622, 3828], // Official FPL Podcast leagues (Division 3)
+  4: [3896, 3650, 3212, 3793, 4502, 3716, 3206, 3386, 3327, 3839], // Placeholder for Slacktrean
 };
 
 /**
@@ -306,8 +306,6 @@ export class PremierLeagueAPI {
       throw new Error(`Failed to fetch standings for division ${divisionId}`);
     }
   }
-
-  
 
   /**
    * Performs a health check on the API
