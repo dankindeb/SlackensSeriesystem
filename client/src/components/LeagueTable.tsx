@@ -114,16 +114,16 @@ export default function LeagueTable({
                             : ""
                       } w-1 h-6 mr-2`}
                     ></span>
-                    <span>
-                      {team.position === 1 && leagueData?.division.level === 1 && "👑 "}
-                      {team.position}
-                    </span>
+                    <span>{team.position}</span>
                     <span className="ml-1">
                       {renderPositionChange(team.position, team.lastPosition)}
                     </span>
                   </div>
                 </td>
                 <td className="py-2 px-3 font-medium align-middle text-xs">
+                  {team.position === 1 &&
+                    leagueData?.division.level === 1 &&
+                    "👑 "}
                   {team.name}
                 </td>
                 <td className="py-3 px-4 align-middle hidden md:table-cell">
