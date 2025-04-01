@@ -114,7 +114,10 @@ export default function LeagueTable({
                             : ""
                       } w-1 h-6 mr-2`}
                     ></span>
-                    <span>{team.position}</span>
+                    <span>
+                      {team.position === 1 && leagueData?.division.level === 1 && "👑 "}
+                      {team.position}
+                    </span>
                     <span className="ml-1">
                       {renderPositionChange(team.position, team.lastPosition)}
                     </span>
