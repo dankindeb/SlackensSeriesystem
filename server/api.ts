@@ -247,17 +247,39 @@ export class PremierLeagueAPI {
       };
 
       // Transform the standings data to our Team format
+      // First, count how many teams are tied at each position
+      const positionCounts = new Map<number, number>();
+      response.data.standings.results.forEach((standing) => {
+        const count = positionCounts.get(standing.total) || 0;
+        positionCounts.set(standing.total, count + 1);
+      });
+
       const teams: Team[] = response.data.standings.results.map(
         (standing: PremierLeagueStanding, index: number) => {
-          // Calculate promotion/relegation zones
+          // Calculate promotion/relegation/qualification zones
           const promotionSpots = division.promotionSpots || 0;
           const relegationSpots = division.relegationSpots || 0;
+          const qualificationUpSpots = division.qualificationUpSpots || 0;
+          const qualificationDownSpots = division.qualificationDownSpots || 0;
+          
+          // Get number of teams tied at this position
+          const tiedTeams = positionCounts.get(standing.total) || 1;
+          
+          // Only mark for promotion if we haven't exceeded spots even with ties
           const isPromotionZone =
-            divisionId > 1 && standing.rank <= promotionSpots;
+            divisionId > 1 && 
+            standing.rank <= promotionSpots &&
+            (standing.rank + tiedTeams - 1) <= promotionSpots;
+
+          // Calculate actual position range for relegation
+          const totalTeams = response.data.standings.results.length;
+          const relegationThreshold = totalTeams - relegationSpots;
+          
+          // Only mark for relegation if definitely in relegation zone even with ties
           const isRelegationZone =
             divisionId < 4 &&
-            standing.rank >
-              response.data.standings.results.length - relegationSpots;
+            standing.rank > relegationThreshold &&
+            (standing.rank - tiedTeams + 1) > relegationThreshold;
 
           return {
             id: index + 1, // Create a sequential ID
