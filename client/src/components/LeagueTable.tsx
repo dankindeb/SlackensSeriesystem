@@ -111,8 +111,8 @@ export default function LeagueTable({
                           ? "bg-[#a3e635]"
                           : team.isRelegationZone
                             ? "bg-[#f87171]"
-                            : (position <= teams.length - division.qualificationDownSpots && position > teams.length - division.qualificationDownSpots - division.relegationSpots) ||
-                              (position > division.promotionSpots && position <= division.promotionSpots + division.qualificationUpSpots)
+                            : (team.position <= teams.length - leagueData.division.qualificationDownSpots && team.position > teams.length - leagueData.division.qualificationDownSpots - leagueData.division.relegationSpots) ||
+                              (team.position > leagueData.division.promotionSpots && team.position <= leagueData.division.promotionSpots + leagueData.division.qualificationUpSpots)
                               ? "bg-[#facc15]"
                             : ""
                       } w-1 h-6 mr-2`}
