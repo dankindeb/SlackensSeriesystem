@@ -30,6 +30,8 @@ export const divisions = pgTable("divisions", {
   level: integer("level").notNull(),
   promotionSpots: integer("promotion_spots").default(0),
   relegationSpots: integer("relegation_spots").default(0),
+  qualificationUpSpots: integer("qualification_up_spots").default(0),
+  qualificationDownSpots: integer("qualification_down_spots").default(0),
   created: text("created"),
   closed: boolean("closed").default(false),
   leagueType: text("league_type"),
