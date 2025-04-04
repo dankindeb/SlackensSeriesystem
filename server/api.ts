@@ -247,7 +247,7 @@ export class PremierLeagueAPI {
           const isPromotionZone =
             divisionId > 1 && standing.rank <= promotionSpots;
           const isRelegationZone =
-            divisionId < 3 &&
+            divisionId < 4 &&
             standing.rank >
               response.data.standings.results.length - relegationSpots;
 
