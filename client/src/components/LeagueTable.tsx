@@ -1,6 +1,7 @@
 import { Team, FormIndicator, LeagueStandings } from "../types/standings";
 import { Card } from "@/components/ui/card";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
+import DivisionLegend from "./DivisionLegend";
 
 interface LeagueTableProps {
   leagueData: LeagueStandings | undefined;
@@ -143,6 +144,13 @@ export default function LeagueTable({
           })}
         </tbody>
       </table>
+      {!isLoading && leagueData && (
+        <DivisionLegend 
+          showPromotion={leagueData.division.level > 1}
+          showRelegation={leagueData.division.level < 4}
+          showQualification={leagueData.division.level > 1 || leagueData.division.level < 4}
+        />
+      )}
     </div>
   );
 }
