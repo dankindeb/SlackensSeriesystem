@@ -37,7 +37,7 @@ export default function DivisionTabs({ activeDivision, onDivisionChange }: Divis
   return (
     <div className="mb-8">
       <div className="border-b border-[#E6E6E6]">
-        <ul className="flex flex-wrap -mb-px text-sm font-medium text-center">
+        <ul className="flex flex-wrap -mb-px text-sm font-medium text-center justify-center">
           {divisions?.map((division: Division) => (
             <li key={division.id} className="mr-2">
               <button
