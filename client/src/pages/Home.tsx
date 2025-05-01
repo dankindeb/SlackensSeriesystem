@@ -101,6 +101,8 @@ export default function Home() {
             }
             onRetry={handleRetry}
           />
+        ) : isLoading ? (
+          null
         ) : (
           <MultiLeagueDisplay leaguesList={leaguesList} isLoading={isLoading} />
         )}
