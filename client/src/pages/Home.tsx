@@ -92,7 +92,9 @@ export default function Home() {
           onDivisionChange={handleDivisionChange}
         />
 
-        {error ? (
+        {isLoading ? (
+          <MultiLeagueDisplay leaguesList={[]} isLoading={true} />
+        ) : error ? (
           <ErrorState
             message={
               error instanceof Error
@@ -101,12 +103,12 @@ export default function Home() {
             }
             onRetry={handleRetry}
           />
-        ) : leaguesList.length === 0 && !isLoading ? (
+        ) : leaguesList.length === 0 ? (
           <div className="text-center p-8 bg-gray-50 rounded-lg border border-gray-200">
             <p>Inga ligor tillgängliga i denna division.</p>
           </div>
         ) : (
-          <MultiLeagueDisplay leaguesList={leaguesList} isLoading={isLoading} />
+          <MultiLeagueDisplay leaguesList={leaguesList} isLoading={false} />
         )}
 
         <div className="text-sm text-gray-600 mb-6 flex flex-col gap-2">
