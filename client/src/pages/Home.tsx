@@ -105,7 +105,7 @@ export default function Home() {
           />
         ) : leaguesList.length === 0 ? (
           <div className="text-center p-8 bg-gray-50 rounded-lg border border-gray-200">
-            <p>Inga ligor tillgängliga i denna division.</p>
+            <p>&nbsp;</p>
           </div>
         ) : (
           <MultiLeagueDisplay leaguesList={leaguesList} isLoading={false} />
