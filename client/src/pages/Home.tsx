@@ -150,7 +150,7 @@ export default function Home() {
 
       <Footer />
 
-      <LoadingState isVisible={isRefetching} />
+      <LoadingState isVisible={isRefetching || isLoading} />
     </div>
   );
 }
