@@ -25,7 +25,7 @@ export default function MultiLeagueDisplay({
     return null;
   }
 
-  if (!isLoading && (!leaguesList || leaguesList.length === 0)) {
+  if (!isLoading && leaguesList && leaguesList.length === 0) {
     return (
       <div className="text-center p-8 bg-gray-50 rounded-lg border border-gray-200">
         <p>Inga ligor tillgängliga i denna division.</p>
