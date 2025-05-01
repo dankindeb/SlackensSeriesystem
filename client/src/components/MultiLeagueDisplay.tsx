@@ -22,7 +22,7 @@ export default function MultiLeagueDisplay({
   }, [leaguesList]);
 
   if (isLoading) {
-    return <LeagueTable leagueData={undefined} isLoading={true} />;
+    return null;
   }
 
   if (!leaguesList || leaguesList.length === 0) {
