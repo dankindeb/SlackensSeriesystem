@@ -101,9 +101,7 @@ export default function Home() {
             }
             onRetry={handleRetry}
           />
-        ) : isLoading ? (
-          null
-        ) : leaguesList.length === 0 ? (
+        ) : leaguesList.length === 0 && !isLoading ? (
           <div className="text-center p-8 bg-gray-50 rounded-lg border border-gray-200">
             <p>Inga ligor tillgängliga i denna division.</p>
           </div>
