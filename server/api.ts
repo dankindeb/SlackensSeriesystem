@@ -22,10 +22,10 @@ const DIVISION_NAMES = {
 // League IDs for different divisions (using Premier League fantasy leagues)
 // These are placeholders and should be replaced with actual league IDs if available.
 const DIVISION_LEAGUE_IDS: Record<number, number[]> = {
-  1: [3201], // Premier League Overall leagues (Division 1)
-  2: [3370, 2805], // Reddit r/FantasyPL leagues (Division 2)
-  3: [3974, 717, 622, 3828], // Official FPL Podcast leagues (Division 3)
-  4: [3896, 3650, 3212, 3793, 4502, 3716, 3206, 3386, 3327, 3839], // Placeholder for Slacktrean
+  1: [3201], // Slacksvenskan
+  2: [3370, 3505], // Slackettan
+  3: [3974, 717, 622, 3828], //Slacktvåan
+  4: [3896, 3650, 3212, 3793, 4502, 3716, 3206, 3386, 3327, 3839], // Slacktrean
 };
 
 /**
@@ -261,25 +261,25 @@ export class PremierLeagueAPI {
           const relegationSpots = division.relegationSpots || 0;
           const qualificationUpSpots = division.qualificationUpSpots || 0;
           const qualificationDownSpots = division.qualificationDownSpots || 0;
-          
+
           // Get number of teams tied at this position
           const tiedTeams = positionCounts.get(standing.total) || 1;
-          
+
           // Only mark for promotion if we haven't exceeded spots even with ties
           const isPromotionZone =
-            divisionId > 1 && 
+            divisionId > 1 &&
             standing.rank <= promotionSpots &&
-            (standing.rank + tiedTeams - 1) <= promotionSpots;
+            standing.rank + tiedTeams - 1 <= promotionSpots;
 
           // Calculate actual position range for relegation
           const totalTeams = response.data.standings.results.length;
           const relegationThreshold = totalTeams - relegationSpots;
-          
+
           // Only mark for relegation if definitely in relegation zone even with ties
           const isRelegationZone =
             divisionId < 4 &&
             standing.rank > relegationThreshold &&
-            (standing.rank - tiedTeams + 1) > relegationThreshold;
+            standing.rank - tiedTeams + 1 > relegationThreshold;
 
           return {
             id: index + 1, // Create a sequential ID
