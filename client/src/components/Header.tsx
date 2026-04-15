@@ -6,10 +6,12 @@ export default function Header() {
       <div className="container mx-auto flex flex-col md:flex-row justify-between items-center">
         <div className="flex items-center mb-4 md:mb-0">
           <FaFutbol className="w-8 h-8 mr-4 text-[#FFCD00]" />
-          <h1 className="text-2xl md:text-3xl font-semibold">Slackens Seriesystem</h1>
+          <h1 className="text-2xl md:text-3xl font-semibold">
+            Slackens Seriesystem
+          </h1>
         </div>
         <div className="flex items-center">
-          <p className="text-sm md:text-base">Allsvenskan Fantasy 2025</p>
+          <p className="text-sm md:text-base">Allsvenskan Fantasy 2026</p>
         </div>
       </div>
     </header>
