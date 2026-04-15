@@ -22,10 +22,10 @@ const DIVISION_NAMES = {
 // League IDs for different divisions (using Premier League fantasy leagues)
 // These are placeholders and should be replaced with actual league IDs if available.
 const DIVISION_LEAGUE_IDS: Record<number, number[]> = {
-  1: [3201], // Slacksvenskan
-  2: [3370, 3505], // Slackettan
-  3: [3974, 717, 622, 3828], //Slacktvåan
-  4: [3896, 3650, 3212, 3793, 4502, 3716, 3206, 3386, 3327, 3839], // Slacktrean
+  1: [3525], // Slacksvenskan
+  2: [998, 3505], // Slackettan
+  3: [4170, 1235, 516, 3799], //Slacktvåan
+  4: [3507, 3506, 3492, 3510, 4669, 3557, 2629, 3565, 4196, 1656], // Slacktrean
 };
 
 /**
